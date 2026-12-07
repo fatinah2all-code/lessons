@@ -1,0 +1,3364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حفل الأكواد الأساسية للغة HTML — الصف الأول الثانوي</title>
+  <style>
+    /* =====================================================================
+       1. التصميم التحريري والهوية الاحتفالية (#7663A8 بنفسجي + #4C9B9A تركواز)
+       ===================================================================== */
+    :root {
+      --bg-page: #f5f4f9;
+      --bg-surface: #ffffff;
+      --bg-ivory: #fcfbf7;
+      --bg-soft: #efecf7;
+      --bg-teal-soft: #e6f4f3;
+      --bg-code: #181529;
+      --bg-tag: #ede9fe;
+      --bg-attr: #d1fae5;
+
+      --ink-main: #1b182a;
+      --ink-muted: #524d68;
+      --ink-tag: #5b21b6;
+      --ink-attr: #065f46;
+
+      --purple: #7663A8;
+      --purple-dark: #594789;
+      --purple-light: #eae4f7;
+
+      --teal: #4C9B9A;
+      --teal-dark: #367877;
+      --teal-light: #def1f0;
+
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+
+      --warm: #b45309;
+      --warm-bg: #fef3c7;
+      --warm-border: #fcd34d;
+
+      --danger: #be123c;
+      --danger-bg: #ffe4e6;
+      --danger-border: #fda4af;
+
+      --border: #d7d2e7;
+      --border-soft: #e9e6f3;
+
+      --radius-sm: 11px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+
+      --shadow-sm: 0 3px 10px rgba(118, 99, 168, 0.08);
+      --shadow-md: 0 10px 26px rgba(118, 99, 168, 0.12);
+      --shadow-lg: 0 16px 38px rgba(27, 24, 42, 0.16);
+
+      --font-sans: "Tahoma", "Segoe UI", "Arial", "Noto Kufi Arabic", sans-serif;
+      --font-mono: "Consolas", "Courier New", "Fira Code", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at top right, rgba(118, 99, 168, 0.09), transparent 45%),
+        radial-gradient(circle at top left, rgba(76, 155, 154, 0.09), transparent 45%),
+        var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    p, h1, h2, h3, h4, li, label, button, input, textarea, select, article, section, header, main, footer {
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* =====================================================================
+       2. إبراز وتغميق الأكواد والوسوم والخصائص (font-weight: 800 / 900)
+       ===================================================================== */
+    code.html-tag-code {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.95em;
+      color: var(--ink-tag);
+      background-color: var(--bg-tag);
+      border: 1.5px solid #c4b5fd;
+      padding: 1px 7px;
+      border-radius: 7px;
+      margin: 0 2px;
+    }
+
+    code.html-attr-code {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.94em;
+      color: var(--ink-attr);
+      background-color: var(--bg-attr);
+      border: 1.5px solid #6ee7b7;
+      padding: 1px 7px;
+      border-radius: 7px;
+      margin: 0 2px;
+    }
+
+    .code-snippet-box {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      background-color: var(--bg-code);
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid #2e284d;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 8px 0;
+    }
+
+    .code-snippet-box .tok-tag { color: #c4b5fd; font-weight: 900; }
+    .code-snippet-box .tok-attr { color: #5eead4; font-weight: 900; }
+    .code-snippet-box .tok-val { color: #fde68a; font-weight: 900; }
+
+    /* =====================================================================
+       3. قصاصات الاحتفال (Confetti) والموجات وشريط التهنئة الفوري
+       ===================================================================== */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2400;
+    }
+
+    .celebration-bar {
+      display: none;
+      margin: 0 auto 18px;
+      max-width: 1200px;
+      background: linear-gradient(120deg, var(--purple) 0%, var(--teal) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .celebration-bar.show {
+      display: flex;
+      animation: barSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes barSlideIn {
+      0% { transform: translateY(-10px) scale(0.97); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .pulse-wave {
+      animation: pulseWaveAnim 0.95s ease;
+    }
+
+    @keyframes pulseWaveAnim {
+      0% { box-shadow: 0 0 0 0 rgba(76, 155, 154, 0.65); }
+      65% { box-shadow: 0 0 0 15px rgba(118, 99, 168, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(118, 99, 168, 0); }
+    }
+
+    /* =====================================================================
+       4. الشريط العلوي: النقاط، السلسلة، الأوسمة، الصوت، والتنقل
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 950;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple), var(--teal));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      border: 1.5px solid var(--border);
+      background: var(--bg-ivory);
+    }
+
+    .hud-badge.xp {
+      background: var(--purple-light);
+      border-color: var(--purple);
+      color: var(--purple-dark);
+    }
+
+    .hud-badge.streak {
+      background: var(--teal-light);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .hud-badge.title-badge {
+      background: var(--gold-light);
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+
+    .hud-bounce {
+      animation: hudBounceAnim 0.45s ease;
+    }
+
+    @keyframes hudBounceAnim {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-item-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item-btn:hover {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      color: var(--teal-dark);
+    }
+
+    .nav-item-btn.active {
+      background: linear-gradient(135deg, var(--purple), var(--teal));
+      border-color: var(--purple-dark);
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       5. الحاويات، البطاقات، والأزرار المريحة للمس (Mobile-First)
+       ===================================================================== */
+    .platform-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 14px 60px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .platform-main { padding: 24px 22px 68px; }
+    }
+
+    .stage-section {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .stage-section { padding: 26px; }
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    .stage-chip {
+      display: inline-block;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      border: 1px solid #99f6e4;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .stage-h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    @media (min-width: 768px) {
+      .stage-h2 { font-size: 1.6rem; }
+    }
+
+    .stage-desc {
+      margin: 6px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .grid-1 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+    @media (min-width: 680px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .surface-card {
+      background: var(--bg-ivory);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .surface-soft {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-purple { background: var(--purple); color: #ffffff; }
+    .btn-purple:hover { background: var(--purple-dark); }
+
+    .btn-teal { background: var(--teal); color: #ffffff; }
+    .btn-teal:hover { background: var(--teal-dark); }
+
+    .btn-gold { background: var(--gold); color: #ffffff; }
+    .btn-gold:hover { background: #b45309; }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-main);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--purple);
+      background: var(--purple-light);
+      color: var(--purple-dark);
+    }
+
+    .btn-danger-outline {
+      background: var(--bg-surface);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger-outline:hover { background: var(--danger-bg); }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .text-field {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .text-field:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(118, 99, 168, 0.18);
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.94rem;
+      border: 1.5px solid transparent;
+    }
+
+    .feedback-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .feedback-warm { background: var(--warm-bg); color: var(--warm); border-color: var(--warm-border); }
+    .feedback-info { background: var(--teal-light); color: var(--teal-dark); border-color: #99f6e4; }
+
+    /* =====================================================================
+       6. الترحيب الاحتفالي والأهداف والأوسمة المبتكرة
+       ===================================================================== */
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--purple) 0%, #5e5299 48%, var(--teal) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 768px) {
+      .welcome-banner { padding: 30px 28px; }
+    }
+
+    .welcome-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .welcome-h1 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    @media (min-width: 768px) {
+      .welcome-h1 { font-size: 2rem; }
+    }
+
+    .objective-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      font-weight: 800;
+    }
+
+    .objective-num {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--teal));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .medals-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .medals-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 980px) {
+      .medals-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .medal-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--border);
+      background: var(--bg-ivory);
+      opacity: 0.72;
+      transition: all 0.25s ease;
+    }
+
+    .medal-card.unlocked {
+      border-style: solid;
+      border-color: var(--teal);
+      background: linear-gradient(145deg, #ffffff, var(--teal-light));
+      opacity: 1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =====================================================================
+       7. أزرار الاختيارات والأنشطة (ضمان وضوح النص 100% وعدم إفراغه)
+       ===================================================================== */
+    .options-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .option-choice-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: right;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .option-choice-btn:hover {
+      border-color: var(--purple);
+      background: var(--purple-light);
+    }
+
+    .option-choice-btn.picked {
+      border-color: var(--purple);
+      background: var(--purple-light);
+      color: var(--purple-dark);
+    }
+
+    .option-choice-btn.win-choice {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+      animation: winPopAnim 0.5s ease;
+    }
+
+    .option-choice-btn.gentle-choice {
+      border-color: var(--gold);
+      background: var(--warm-bg);
+      color: var(--warm);
+    }
+
+    @keyframes winPopAnim {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    .option-label-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* =====================================================================
+       8. الوحدات المصغرة والمعاينة الحية والبطاقات الذكية
+       ===================================================================== */
+    .preview-surface {
+      background: #ffffff;
+      border: 2px dashed var(--teal);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 8px;
+      min-height: 92px;
+    }
+
+    .tag-pill-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      margin-bottom: 8px;
+    }
+
+    .flashcard-stage {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .flashcard-surface {
+      background: linear-gradient(145deg, #ffffff, var(--bg-ivory));
+      border: 2.5px solid var(--purple);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: all 0.25s ease;
+    }
+
+    .flashcard-surface.is-flipped {
+      background: linear-gradient(145deg, #ffffff, var(--teal-light));
+      border-color: var(--teal);
+    }
+
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* =====================================================================
+       9. الأنشطة التفاعلية الثلاثة والمختبر الحي
+       ===================================================================== */
+    .order-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .order-card-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+    }
+
+    .order-line-code {
+      flex: 1;
+      min-width: 180px;
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      color: var(--ink-tag);
+      background: var(--bg-tag);
+      border: 1.5px solid #c4b5fd;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .match-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .match-two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    .match-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-tile-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.2s ease;
+    }
+
+    .match-tile-btn.selected {
+      border-color: var(--purple);
+      background: var(--purple-light);
+      color: var(--purple-dark);
+    }
+
+    .match-tile-btn.paired {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      color: var(--teal-dark);
+    }
+
+    .lab-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .lab-two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    .lab-code-input {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      min-height: 240px;
+      background: var(--bg-code);
+      color: #f8fafc;
+      border: 2px solid var(--purple);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      resize: vertical;
+      width: 100%;
+    }
+
+    .lab-result-frame {
+      width: 100%;
+      min-height: 240px;
+      background: #ffffff;
+      border: 2px solid var(--teal);
+      border-radius: var(--radius-md);
+    }
+
+    /* =====================================================================
+       10. مقارنة الاختبارين، أوراق الطباعة السريعة، وشهادة الإنجاز الختامية
+       ===================================================================== */
+    .compare-three-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .compare-three-col { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .compare-stat-box {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .compare-stat-num {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      margin: 6px 0;
+    }
+
+    .ws-idea-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-ivory);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: all 0.2s ease;
+    }
+
+    .ws-idea-card:hover {
+      border-color: var(--teal);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ws-type-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .ws-preview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1600;
+      background: rgba(27, 24, 42, 0.72);
+      overflow-y: auto;
+      padding: 0 0 48px;
+    }
+
+    .ws-control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1700;
+      background: #1b182a;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .ws-print-page {
+      max-width: 900px;
+      margin: 20px auto 0;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 768px) {
+      .ws-print-page { padding: 32px; }
+    }
+
+    .ws-task-box {
+      background: var(--bg-ivory);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .fast-choice-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .fast-choice-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .fast-choice-btn:hover {
+      border-color: var(--purple);
+      background: var(--purple-light);
+    }
+
+    .fast-choice-btn.picked-fast {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      color: var(--teal-dark);
+    }
+
+    .selection-summary-note {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .certificate-frame {
+      background: #ffffff;
+      border: 4px double var(--purple);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 768px) {
+      .certificate-frame { padding: 36px 32px; }
+    }
+
+    .certificate-student {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--teal-dark);
+      border-bottom: 2px dashed var(--purple);
+      display: inline-block;
+      padding: 4px 20px;
+      margin: 10px 0;
+    }
+
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 18px 0;
+      text-align: right;
+    }
+
+    @media (min-width: 640px) {
+      .certificate-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .certificate-cell {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       11. مودال تأكيد إعادة التعيين (بدون alert أو confirm)
+       ===================================================================== */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      background: rgba(27, 24, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .dialog-backdrop.open { display: flex; }
+
+    .dialog-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 430px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--border);
+    }
+
+    /* =====================================================================
+       12. قواعد الطباعة النظيفة (@media print)
+       ===================================================================== */
+    @media print {
+      .no-print,
+      .top-header,
+      .celebration-bar,
+      #confettiCanvas,
+      .dialog-backdrop,
+      .ws-control-bar {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        overflow: visible !important;
+      }
+
+      .platform-main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .stage-section {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 8px !important;
+        margin-bottom: 12px !important;
+      }
+
+      body.printing-worksheet .platform-main,
+      body.printing-worksheet .top-header {
+        display: none !important;
+      }
+
+      body.printing-worksheet .ws-preview-modal {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      body.printing-worksheet .ws-print-page {
+        margin: 0 !important;
+        max-width: 100% !important;
+        border: 1px solid #444 !important;
+        box-shadow: none !important;
+      }
+
+      code.html-tag-code,
+      code.html-attr-code {
+        background: #f3f4f6 !important;
+        color: #000000 !important;
+        border: 1px solid #6b7280 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- لوحة القصاصات الاحتفالية الملونة (Confetti) -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- ===================================================================
+       الشريط العلوي: الهوية، نقاط XP، السلسلة، الأوسمة، الصوت، والتنقل
+       =================================================================== -->
+  <header class="top-header no-print">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-emblem" aria-hidden="true">&lt;/&gt;</div>
+          <div>
+            <h1 class="brand-title">حفل الأكواد الأساسية للغة HTML</h1>
+            <div class="brand-sub">الصف الأول الثانوي • نجم/ـة الحفل: <strong id="headerStudentName">بطل HTML</strong></div>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-badge xp" id="xpBadge">
+            <span>★</span>
+            <span>نقاطي: <span id="xpCount">0</span> XP</span>
+          </div>
+          <div class="hud-badge streak" id="streakBadge">
+            <span>🔥</span>
+            <span>السلسلة: <span id="streakCount">0</span></span>
+          </div>
+          <div class="hud-badge title-badge" id="rankBadge">
+            <span>👑</span>
+            <span id="rankName">شرارة البداية</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="soundToggleBtn" aria-pressed="false" title="تشغيل أو كتم المؤثرات الصوتية">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">الصوت مفعّل</span>
+          </button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="resetOpenBtn">
+            <span>↺</span>
+            <span>إعادة ضبط</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="أقسام المنصة">
+        <button type="button" class="nav-item-btn active" data-sec="sec-welcome">الترحيب والأهداف</button>
+        <button type="button" class="nav-item-btn" data-sec="sec-pretest">الاختبار القبلي</button>
+        <button type="button" class="nav-item-btn" data-sec="sec-lessons">شرح الدرس</button>
+        <button type="button" class="nav-item-btn" data-sec="sec-flashcards">البطاقات الذكية</button>
+        <button type="button" class="nav-item-btn" data-sec="sec-activities">الأنشطة التفاعلية</button>
+        <button type="button" class="nav-item-btn" data-sec="sec-lab">المختبر الحي</button>
+        <button type="button" class="nav-item-btn" data-sec="sec-posttest">الاختبار الختامي</button>
+        <button type="button" class="nav-item-btn" data-sec="sec-worksheets">أوراق الطباعة (PDF)</button>
+        <button type="button" class="nav-item-btn" data-sec="sec-certificate">شهادة التتويج</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       المحتوى الرئيسي للمنصة بالترتيب المحدد
+       =================================================================== -->
+  <main class="platform-main">
+
+    <!-- شريط التهنئة والاحتفال الفوري المتجدد -->
+    <div id="celebrationBar" class="celebration-bar no-print" role="status" aria-live="polite">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span style="font-size:1.35rem;">🎊</span>
+        <span id="celebrationBarText" style="font-weight:900; font-size:0.96rem;"></span>
+      </div>
+      <button type="button" id="closeCelebrationBarBtn" style="background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.45); color:#fff; border-radius:8px; min-height:36px; padding:0 10px; font-weight:900; cursor:pointer;">✕</button>
+    </div>
+
+    <!-- 1. الصفحة الترحيبية الاحتفالية -->
+    <section id="sec-welcome" class="stage-section">
+      <div class="welcome-banner">
+        <span class="welcome-pill">احتفال التعلّم التفاعلي • الصف الأول الثانوي</span>
+        <h2 class="welcome-h1">مرحباً بك في مهرجان الأكواد الأساسية للغة HTML</h2>
+        <p style="margin:0; font-size:1rem; font-weight:700; opacity:0.97;">
+          كل إجابة صحيحة تطلق احتفالاً فورياً بالقصاصات والنغمات والنقاط، وتقرّبك خطوة بعد خطوة نحو أوراق العمل السريعة وشهادة التتويج الختامية.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-card">
+          <h3 style="margin:0 0 6px; font-size:1.14rem; font-weight:900;">سجّل اسمك لتبدأ الاحتفال</h3>
+          <p style="margin:0 0 10px; color:var(--ink-muted); font-weight:700; font-size:0.92rem;">
+            يظهر اسمك فوراً في شريط التهنئة الاحتفالي، وأوراق الطباعة السريعة، وشهادة التتويج الختامية.
+          </p>
+          <div class="grid-1" style="gap:10px;">
+            <input
+              type="text"
+              id="learnerNameField"
+              class="text-field"
+              placeholder="اكتب اسمك هنا (مثال: لمى الحربي)"
+              maxlength="60"
+              aria-label="اسم الطالب أو الطالبة"
+            />
+            <button type="button" class="btn btn-purple" id="saveLearnerNameBtn">حفظ اسمي والاحتفال به 🎉</button>
+          </div>
+          <div id="learnerNameStatus" class="feedback-box feedback-info">
+            نجم/ـة المنصة حالياً: <strong id="welcomeLearnerLabel">بطل HTML</strong>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+            <a href="#sec-pretest" class="btn btn-teal btn-sm">ابدأ الاختبار القبلي</a>
+            <a href="#sec-lessons" class="btn btn-outline btn-sm">انطلق للوحدات</a>
+            <a href="#sec-lab" class="btn btn-gold btn-sm">افتح المختبر الحي</a>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h3 style="margin:0 0 12px; font-size:1.14rem; font-weight:900;">أهداف التعلم في هذا الدرس</h3>
+          <div class="grid-1" style="gap:10px;" id="objectivesListWrap"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <h3 style="margin:0 0 8px; font-size:1.12rem; font-weight:900;">الأوسمة والألقاب المبتكرة (تُفتح تلقائياً مع نقاط XP)</h3>
+        <div class="medals-grid" id="medalsListWrap"></div>
+      </div>
+    </section>
+
+    <!-- 2. الاختبار القبلي -->
+    <section id="sec-pretest" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <span class="stage-chip">المحطة الأولى • انطلاقة المعرفة</span>
+          <h2 class="stage-h2">الاختبار القبلي (5 أسئلة)</h2>
+          <p class="stage-desc">احتفال فوري عند كل إجابة صحيحة مع تعليل علمي واضح لكل خيار.</p>
+        </div>
+        <div class="hud-badge title-badge" id="pretestScoreChip">النتيجة: بانتظار انطلاقتك</div>
+      </div>
+
+      <div id="pretestWrap" class="grid-1"></div>
+
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <button type="button" class="btn btn-purple" id="submitPretestBtn">اعتماد نتيجة الاختبار القبلي</button>
+        <div id="pretestResultBox" style="flex:1; min-width:220px;"></div>
+      </div>
+    </section>
+
+    <!-- 3. شرح الدرس بوحدات تعليمية مصغرة -->
+    <section id="sec-lessons" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <span class="stage-chip">المحطة الثانية • وحدات التعلم المصغّر</span>
+          <h2 class="stage-h2">شرح الأكواد الأساسية للغة HTML</h2>
+          <p class="stage-desc">أمثلة مبرزة، ومعاينات بصرية حية، وأسئلة تحقق سريع تحتفي بإجاباتك الصحيحة فوراً.</p>
+        </div>
+      </div>
+
+      <div id="microUnitsWrap" class="grid-1" style="gap:20px;"></div>
+    </section>
+
+    <!-- 4. البطاقات التعليمية الذكية -->
+    <section id="sec-flashcards" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <span class="stage-chip">المحطة الثالثة • المراجعة الذكية</span>
+          <h2 class="stage-h2">البطاقات التعليمية الذكية (Flashcards)</h2>
+          <p class="stage-desc">اقلب البطاقة بين الوسم والوظيفة وسجّل إتقانها لتحتفل بتقدمك.</p>
+        </div>
+        <div class="hud-badge xp">
+          <span>متقنة: <strong id="flashMasteredVal">0</strong> / <strong id="flashTotalVal">8</strong></span>
+        </div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard-surface" id="flashcardBox" role="button" tabindex="0" aria-label="قلب البطاقة التعليمية">
+          <span class="tag-pill-label" id="flashSideLabel">الوجه الأمامي • الوسم</span>
+          <div id="flashFrontText" style="font-size:1.35rem; font-weight:900;"></div>
+          <div id="flashBackText" style="font-size:1.02rem; font-weight:800; display:none; margin-top:8px;"></div>
+        </div>
+
+        <div class="flashcard-controls">
+          <button type="button" class="btn btn-outline btn-sm" id="flashPrevBtn">→ السابقة</button>
+          <button type="button" class="btn btn-teal btn-sm" id="flashFlipBtn">قلب البطاقة</button>
+          <button type="button" class="btn btn-purple btn-sm" id="flashMasterBtn">✓ أتقنتها (+15 XP)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="flashNextBtn">التالية ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. الأنشطة التفاعلية الثلاثة -->
+    <section id="sec-activities" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <span class="stage-chip">المحطة الرابعة • ساحة التحدي والاحتفال</span>
+          <h2 class="stage-h2">الأنشطة التفاعلية الثلاثة</h2>
+          <p class="stage-desc">احتفال فوري عند كل خطوة صحيحة وتتويج كبير عند إتمام كل نشاط.</p>
+        </div>
+      </div>
+
+      <!-- النشاط 1: ترتيب الأكواد -->
+      <div class="surface-card" id="orderActivityBox" style="margin-bottom:20px;">
+        <h3 style="margin:0 0 6px; font-size:1.15rem; font-weight:900;">1. نشاط ترتيب الأكواد لبناء هيكل HTML</h3>
+        <p id="orderIntroLabel" style="margin:0 0 10px; color:var(--ink-muted); font-weight:700;"></p>
+        <div id="orderRowsWrap" class="order-stack"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+          <button type="button" class="btn btn-purple btn-sm" id="checkOrderBtn">تحقق من الترتيب</button>
+          <button type="button" class="btn btn-outline btn-sm" id="showOrderHintBtn">تلميح</button>
+          <button type="button" class="btn btn-outline btn-sm" id="shuffleOrderBtn">إعادة خلط الأسطر</button>
+        </div>
+        <div id="orderResultBox"></div>
+      </div>
+
+      <!-- النشاط 2: لعبة مطابقة -->
+      <div class="surface-card" id="matchActivityBox" style="margin-bottom:20px;">
+        <h3 style="margin:0 0 6px; font-size:1.15rem; font-weight:900;">2. لعبة مطابقة الوسوم والخصائص بوظائفها</h3>
+        <p style="margin:0 0 10px; color:var(--ink-muted); font-weight:700;">
+          اختر بطاقة من عمود الوسوم ثم اضغط على الوظيفة أو الوصف المطابق لها في العمود المقابل.
+        </p>
+        <div class="match-two-col">
+          <div>
+            <div style="font-weight:900; margin-bottom:8px; color:var(--purple-dark);">الوسوم والخصائص</div>
+            <div id="matchTagsColumn" class="match-stack"></div>
+          </div>
+          <div>
+            <div style="font-weight:900; margin-bottom:8px; color:var(--teal-dark);">الوظائف والمخرجات</div>
+            <div id="matchDefsColumn" class="match-stack"></div>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn btn-outline btn-sm" id="resetMatchGameBtn">إعادة بدء المطابقة</button>
+          <div id="matchResultBox" style="flex:1; min-width:220px;"></div>
+        </div>
+      </div>
+
+      <!-- النشاط 3: اكتشف الخطأ البرمجي -->
+      <div class="surface-card" id="bugActivityBox">
+        <h3 style="margin:0 0 6px; font-size:1.15rem; font-weight:900;">3. فقرة «اكتشف الخطأ البرمجي»</h3>
+        <p style="margin:0 0 12px; color:var(--ink-muted); font-weight:700;">
+          افحص كل مقطع برمجي وحدد الخطأ الشائع وطريقة تصحيحه.
+        </p>
+        <div id="bugHuntCardsWrap" class="grid-1"></div>
+      </div>
+    </section>
+
+    <!-- 6. المختبر التفاعلي الحي -->
+    <section id="sec-lab" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <span class="stage-chip">المحطة الخامسة • مختبر الإبداع الفوري</span>
+          <h2 class="stage-h2">المختبر التفاعلي الحي (Live Code Editor)</h2>
+          <p class="stage-desc">اكتب الكود وعاينه فوراً مع أزرار مساعدة وفحص تلقائي واحتفال عند النجاح.</p>
+        </div>
+      </div>
+
+      <div class="surface-soft" id="labPromptCard" style="margin-bottom:14px;"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <button type="button" class="btn btn-outline btn-sm" id="labStarterActionBtn">ملء كود البداية</button>
+        <button type="button" class="btn btn-gold btn-sm" id="labQuickFinishBtn">إكمال سريع / حل نموذجي</button>
+        <button type="button" class="btn btn-purple btn-sm" id="labCheckActionBtn">فحص التحدي والاحتفال (+35 XP)</button>
+        <button type="button" class="btn btn-outline btn-sm" id="labHintsToggleBtn">عرض / إخفاء التلميحات</button>
+      </div>
+
+      <div id="labHintsDrawer" class="feedback-box feedback-info" style="display:none; margin-bottom:14px;"></div>
+
+      <div class="lab-two-col">
+        <div>
+          <label for="labEditorField" style="display:block; font-weight:900; margin-bottom:6px;">محرر كود HTML المباشر:</label>
+          <textarea id="labEditorField" class="lab-code-input" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <div style="font-weight:900; margin-bottom:6px;">المعاينة البصرية الفورية:</div>
+          <iframe id="labPreviewIframe" class="lab-result-frame" sandbox="allow-scripts" title="معاينة المختبر الحي"></iframe>
+        </div>
+      </div>
+
+      <div id="labVerifyBox"></div>
+    </section>
+
+    <!-- 7. الاختبار الختامي الشامل ومقارنة الأداء -->
+    <section id="sec-posttest" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <span class="stage-chip">المحطة السادسة • التتويج بالاختبار الشامل</span>
+          <h2 class="stage-h2">الاختبار الختامي الشامل (8 أسئلة)</h2>
+          <p class="stage-desc">يقيس تحقق الأهداف ويعرض مقارنة واضحة بين الاختبار القبلي والختامي.</p>
+        </div>
+        <div class="hud-badge title-badge" id="posttestScoreChip">النتيجة: بانتظار تسليمك</div>
+      </div>
+
+      <div id="posttestWrap" class="grid-1"></div>
+
+      <div style="margin-top:18px;">
+        <button type="button" class="btn btn-teal" id="submitPosttestBtn">تسليم الاختبار الختامي وعرض المقارنة</button>
+      </div>
+
+      <div id="posttestCompareWrap" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- 8. قسم أوراق الطباعة الجاهزة والتفاعلية السريعة (PDF) -->
+    <section id="sec-worksheets" class="stage-section no-print">
+      <div class="stage-header">
+        <div>
+          <span class="stage-chip">المحطة السابعة • ملفات وأوراق عمل سريعة وتفاعلية للطباعة</span>
+          <h2 class="stage-h2">أوراق الطباعة الجاهزة والتفاعلية السريعة (PDF)</h2>
+          <p class="stage-desc">
+            تفاعل سريع بنقرة واحدة أو كشف فوري أو اختيار وسوم جاهزة دون كتابة يدوية طويلة، مع معاينة نظيفة وطباعة PDF وعودة فورية للمنصة.
+          </p>
+        </div>
+      </div>
+
+      <div id="worksheetsGridWrap" class="grid-3"></div>
+    </section>
+
+    <!-- 9. شهادة الإنجاز الختامية (تأتي بعد الأوراق التفاعلية) -->
+    <section id="sec-certificate" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <span class="stage-chip">المحطة الثامنة • حفل التكريم والشهادة الختامية</span>
+          <h2 class="stage-h2">شهادة إتمام وتفوق في الأكواد الأساسية لـ HTML</h2>
+          <p class="stage-desc">تُحدّث تلقائياً باسمك ودرجاتك ونقاطك وأوسمتك بعد استكمال المراحل والأوراق التفاعلية، وجاهزة للطباعة كـ PDF.</p>
+        </div>
+        <button type="button" class="btn btn-purple no-print" id="printCertBtn">🖨️ طباعة الشهادة / حفظ PDF</button>
+      </div>
+
+      <div class="certificate-frame" id="certificateBox">
+        <div style="font-size:0.92rem; font-weight:900; color:var(--purple-dark);">
+          وزارة التعليم • المرحلة الثانوية (الصف الأول الثانوي)
+        </div>
+        <h3 style="margin:8px 0 4px; font-size:1.55rem; font-weight:900;">شهادة تتويج وإنجاز تعليمي</h3>
+        <p style="margin:0; color:var(--ink-muted); font-weight:800;">تُمنح هذه الشهادة بكل فخر واعتزاز للطالب/ـة:</p>
+
+        <div class="certificate-student" id="certStudentName">بطل HTML</div>
+
+        <p id="certBodyParagraph" style="margin:8px auto 16px; max-width:680px; font-weight:800;"></p>
+
+        <div class="certificate-grid">
+          <div class="certificate-cell">الصف الدراسي: <strong>الأول الثانوي</strong></div>
+          <div class="certificate-cell">الدرس: <strong>الأكواد الأساسية للغة HTML</strong></div>
+          <div class="certificate-cell">الاختبار القبلي: <strong id="certPreScore">لم يُؤدَّ بعد</strong></div>
+          <div class="certificate-cell">الاختبار الختامي: <strong id="certPostScore">لم يُؤدَّ بعد</strong></div>
+          <div class="certificate-cell">إجمالي نقاط XP: <strong id="certXpScore">0 XP</strong></div>
+          <div class="certificate-cell">الوسام والألقاب المفتوحة: <strong id="certMedalsList">شرارة البداية</strong></div>
+        </div>
+
+        <div style="margin-top:14px; font-size:0.9rem; color:var(--ink-muted); font-weight:800;">
+          تاريخ الإصدار: <span id="certIssueDate"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       شاشة معاينة ورقة العمل التفاعلية مع شريط تحكم علوي للعودة والطباعة
+       =================================================================== -->
+  <div id="worksheetModal" class="ws-preview-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="wsModalHeading">
+    <div class="ws-control-bar">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold btn-sm" id="wsBackHomeBtn">
+          <span>← العودة الفورية إلى المنصة</span>
+        </button>
+        <span id="wsModalHeading" style="font-weight:900; font-size:0.95rem;">معاينة ورقة العمل</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-teal btn-sm" id="wsPrintActionBtn">
+          <span>🖨️ طباعة / حفظ كـ PDF</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="wsCloseBtn" aria-label="رجوع">
+          <span>✕ رجوع</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ws-print-page" id="wsPrintContainer"></div>
+  </div>
+
+  <!-- مودال تأكيد إعادة التعيين -->
+  <div id="resetConfirmDialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetDialogTitle">
+    <div class="dialog-card">
+      <h3 id="resetDialogTitle" style="margin:0 0 8px; font-size:1.18rem; font-weight:900;">تأكيد إعادة تعيين التقدم</h3>
+      <p style="margin:0 0 18px; color:var(--ink-muted); font-weight:700;">
+        سيتم تصفير نقاط XP والسلسلة والأوسمة ونتائج الاختبارات والأنشطة وأوراق العمل المحفوظة في هذا المتصفح. هل تريد المتابعة؟
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelResetBtn">إلغاء</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" id="confirmResetBtn">نعم، أعد الضبط</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       الشفرة البرمجية الكاملة للمنصة الاحتفالية (JavaScript)
+       =================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         1. دوال العرض الآمن عبر DOM (textContent + escapeHtml دون div أو span)
+         ------------------------------------------------------------------- */
+      function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // بناء عناصر <code> حقيقية عبر DOM مع textContent لضمان وضوح الوسوم والخصائص
+      function renderNodesInto(targetEl, rawText) {
+        targetEl.innerHTML = "";
+        const text = String(rawText || "");
+        const pattern = /(<!DOCTYPE[^>]*>|<\/?[a-zA-Z0-9]+(?:\s+[a-zA-Z0-9-]+(?:="[^"]*")?)*\s*\/?>|\b(?:href|src|alt|title)\b)/g;
+
+        let cursor = 0;
+        let hit;
+
+        while ((hit = pattern.exec(text)) !== null) {
+          if (hit.index > cursor) {
+            targetEl.appendChild(document.createTextNode(text.slice(cursor, hit.index)));
+          }
+
+          const token = hit[0];
+          const codeEl = document.createElement("code");
+          codeEl.textContent = token;
+          codeEl.className = token.startsWith("<") ? "html-tag-code" : "html-attr-code";
+
+          targetEl.appendChild(codeEl);
+          cursor = hit.index + token.length;
+        }
+
+        if (cursor < text.length) {
+          targetEl.appendChild(document.createTextNode(text.slice(cursor)));
+        }
+      }
+
+      function toRichHtmlString(rawText) {
+        const tempHolder = document.createElement("p");
+        renderNodesInto(tempHolder, rawText);
+        return tempHolder.innerHTML;
+      }
+
+      function highlightCodeBlock(rawCode) {
+        return String(rawCode || "")
+          .split("\n")
+          .map(function (line) {
+            let safe = escapeHtml(line);
+            safe = safe.replace(/(&lt;\/?)([a-zA-Z0-9!-]+)/g, '$1<strong class="tok-tag">$2</strong>');
+            safe = safe.replace(/([a-zA-Z-]+)(=)(&quot;[^&]*&quot;)/g, '<strong class="tok-attr">$1</strong>$2<strong class="tok-val">$3</strong>');
+            return safe;
+          })
+          .join("\n");
+      }
+
+      /* -------------------------------------------------------------------
+         2. مؤثرات صوتية احتفالية عبر Web Audio API مع زر كتم/تشغيل
+         ------------------------------------------------------------------- */
+      let isSoundMuted = false;
+      let audioCtxInstance = null;
+
+      function getAudioCtx() {
+        if (isSoundMuted) return null;
+        try {
+          const AudioClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioClass) return null;
+          if (!audioCtxInstance) audioCtxInstance = new AudioClass();
+          if (audioCtxInstance.state === "suspended") {
+            audioCtxInstance.resume();
+          }
+          return audioCtxInstance;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function playMelody(notes, waveKind, pitchScale) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const startAt = ctx.currentTime;
+        const scale = pitchScale || 1;
+        notes.forEach(function (n, index) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = waveKind || "triangle";
+          osc.frequency.setValueAtTime(n.freq * scale, startAt + index * 0.085);
+
+          gain.gain.setValueAtTime(0.001, startAt + index * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.11, startAt + index * 0.085 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, startAt + index * 0.085 + (n.dur || 0.18));
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startAt + index * 0.085);
+          osc.stop(startAt + index * 0.085 + (n.dur || 0.19));
+        });
+      }
+
+      function playWinChime(currentStreak, grandCelebration) {
+        const streakScale = 1 + Math.min(currentStreak || 0, 6) * 0.03;
+        if (grandCelebration) {
+          playMelody([
+            { freq: 523.25, dur: 0.15 },
+            { freq: 659.25, dur: 0.15 },
+            { freq: 783.99, dur: 0.18 },
+            { freq: 1046.5, dur: 0.34 }
+          ], "triangle", streakScale);
+        } else {
+          playMelody([
+            { freq: 587.33, dur: 0.13 },
+            { freq: 783.99, dur: 0.2 }
+          ], "sine", streakScale);
+        }
+      }
+
+      function playGentleTryChime() {
+        playMelody([
+          { freq: 392.0, dur: 0.13 },
+          { freq: 349.23, dur: 0.16 }
+        ], "sine", 1);
+      }
+
+      /* -------------------------------------------------------------------
+         3. قصاصات احتفالية ملونة على Canvas (Confetti)
+         ------------------------------------------------------------------- */
+      const confettiCanvas = document.getElementById("confettiCanvas");
+      const confettiCtx = confettiCanvas ? confettiCanvas.getContext("2d") : null;
+      let confettiParticles = [];
+      let confettiLoopId = null;
+
+      function syncConfettiSize() {
+        if (!confettiCanvas) return;
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      function fireConfetti(amount) {
+        if (!confettiCanvas || !confettiCtx) return;
+        syncConfettiSize();
+        const colors = ["#7663A8", "#4C9B9A", "#f59e0b", "#ec4899", "#38bdf8", "#10b981"];
+        const total = amount || 46;
+        for (let i = 0; i < total; i++) {
+          confettiParticles.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -14 - Math.random() * 75,
+            w: 7 + Math.random() * 7,
+            h: 5 + Math.random() * 5,
+            vx: (Math.random() - 0.5) * 3.8,
+            vy: 2.3 + Math.random() * 3.7,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.18,
+            color: colors[i % colors.length],
+            alpha: 1
+          });
+        }
+        if (!confettiLoopId) {
+          tickConfetti();
+        }
+      }
+
+      function tickConfetti() {
+        if (!confettiCanvas || !confettiCtx) return;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+        const nextList = [];
+        for (let i = 0; i < confettiParticles.length; i++) {
+          const p = confettiParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          if (p.y > confettiCanvas.height * 0.78) {
+            p.alpha -= 0.04;
+          }
+          if (p.alpha > 0 && p.y < confettiCanvas.height + 25) {
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.alpha);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+            nextList.push(p);
+          }
+        }
+
+        confettiParticles = nextList;
+        if (confettiParticles.length > 0) {
+          confettiLoopId = requestAnimationFrame(tickConfetti);
+        } else {
+          confettiLoopId = null;
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      window.addEventListener("resize", syncConfettiSize);
+
+      /* -------------------------------------------------------------------
+         4. البيانات التعليمية الكاملة (بدون div أو span وبالأوسمة المبتكرة)
+         ------------------------------------------------------------------- */
+      const LEARNING_OBJECTIVES = [
+        "التعرّف على مفهوم لغة HTML ودورها في بناء هيكل صفحات الويب وتمييز الوسوم الأساسية مثل <html> و <head> و <title> و <body>.",
+        "استخدام وسوم العناوين من <h1> إلى <h6> والفقرات <p> والتأكيد النصي مثل <strong> و <em> والسطر الجديد <br> والخط الفاصل <hr> بشكل سليم.",
+        "إدراج الروابط التشعبية <a> والصور <img> مع ضبط خصائصها الجوهرية href و src و alt بدقة عالية.",
+        "إنشاء القوائم غير المرتبة <ul> والمرتبة <ol> وعناصرها <li> وتنظيم الجداول والصفحات باستخدام <table> و <tr> و <th> و <td> و <header> و <main> و <footer> واكتشاف الأخطاء الشائعة."
+      ];
+
+      const BADGES_CATALOG = [
+        { id: "m1", name: "شرارة البداية", reqXp: 0, icon: "✨", desc: "انطلاقة الحفل في عالم HTML" },
+        { id: "m2", name: "صائغ العناوين", reqXp: 70, icon: "🖋️", desc: "الوصول إلى 70 نقطة XP" },
+        { id: "m3", name: "مهندس الروابط والصور", reqXp: 145, icon: "🔗", desc: "الوصول إلى 145 نقطة XP" },
+        { id: "m4", name: "قنّاص الأخطاء", reqXp: 225, icon: "🎯", desc: "الوصول إلى 225 نقطة XP" },
+        { id: "m5", name: "نجم المنصة المتوّج", reqXp: 310, icon: "👑", desc: "الوصول إلى 310 نقاط XP" }
+      ];
+
+      const PRAISE_PHRASES = [
+        "إجابة صحيحة مذهلة! الحفل يزداد تألقاً بك",
+        "رائع جداً! خطوة واثقة نحو القمة والتتويج",
+        "تألّق مستمر! أنت تبدع في كل وسم تتقنه",
+        "حماس متقد! إنجازك الفوري يضيء المنصة"
+      ];
+
+      const PRETEST_DATA = [
+        {
+          id: "pre1",
+          q: "ما الدور الأساسي للغة HTML عند بناء صفحة ويب؟",
+          options: [
+            "تحديد هيكل وبنية محتوى الصفحة من عناوين وفقرات وقوائم وروابط وصور",
+            "إدارة قواعد البيانات الخلفية وتشفير الخوادم",
+            "تصميم الرسوم ثلاثية الأبعاد داخل برامج الفيديو"
+          ],
+          correct: 0,
+          rationale: "لغة HTML هي لغة التوصيف الأساسية التي تحدد بنية عناصر صفحة الويب وتنظيمها."
+        },
+        {
+          id: "pre2",
+          q: "أي وسم يُستخدم لإنشاء فقرة نصية في لغة HTML؟",
+          options: ["<p>", "<hr>", "<img>"],
+          correct: 0,
+          rationale: "الوسم <p> يمثل فقرة نصية، بينما <hr> للخط الفاصل و <img> لإدراج صورة."
+        },
+        {
+          id: "pre3",
+          q: "أين يظهر النص المكتوب داخل الوسم <title> غالباً؟",
+          options: [
+            "في تبويب أو شريط عنوان المتصفح",
+            "كخط أفقي في أسفل الصفحة",
+            "كقائمة مرقمة داخل النص"
+          ],
+          correct: 0,
+          rationale: "يُكتب <title> داخل <head> ليحدد عنوان الصفحة في تبويب المتصفح."
+        },
+        {
+          id: "pre4",
+          q: "ما الخاصية التي تحدد عنوان الوجهة في الرابط التشعبي <a>؟",
+          options: ["href", "src", "alt"],
+          correct: 0,
+          rationale: "الخاصية href تحدد مسار أو رابط الوجهة للوسم <a>."
+        },
+        {
+          id: "pre5",
+          q: "ما الفرق الأساسي بين القائمة <ul> والقائمة <ol>؟",
+          options: [
+            "القائمة <ul> غير مرتبة بنقاط، بينما <ol> مرتبة بتسلسل رقمي أو ترتيبي",
+            "القائمة <ul> للصور فقط و <ol> للعناوين فقط",
+            "لا يوجد أي فرق بينهما"
+          ],
+          correct: 0,
+          rationale: "تُستخدم <ul> للقوائم غير المرتبة، و <ol> للقوائم المرتبة، و <li> لعناصر كل قائمة."
+        }
+      ];
+
+      const LESSON_UNITS = [
+        {
+          id: "u1",
+          tag: "الوحدة 1",
+          title: "مفهوم HTML وبنية المستند الأساسية",
+          text: "يبدأ المستند بتعريف النوع <!DOCTYPE html> ثم الوسم الجذري <html> الذي يضم <head> (ويحوي <title>) ثم <body> الذي يضم <header> و <main> و <footer>.",
+          code: "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <title>حفل HTML</title>\n</head>\n<body>\n  <header><h3>أهلاً بكم في الدرس</h3></header>\n  <main><p>بنية واضحة ومنظمة.</p></main>\n</body>\n</html>",
+          preview: "<header><h3 style='margin:0 0 6px;color:#367877;'>أهلاً بكم في الدرس</h3></header><main><p style='margin:0;font-weight:800;'>بنية واضحة ومنظمة داخل الصفحة.</p></main>",
+          q: "تحقق سريع: أي وسم يحوي المحتوى المرئي الرئيسي الظاهر داخل نافذة المتصفح؟",
+          opts: ["<body>", "<title>", "<br>"],
+          ans: 0,
+          why: "الوسم <body> يحوي كل العناصر المرئية التي يراها المستخدم في الصفحة."
+        },
+        {
+          id: "u2",
+          tag: "الوحدة 2",
+          title: "العناوين والفقرات والتنسيقات النصية",
+          text: "تتدرج العناوين من <h1> (الأكبر) إلى <h6>، وتُكتب الفقرات عبر <p>، مع إبراز الأهمية عبر <strong> والتأكيد عبر <em> والسطر الجديد <br> والخط الفاصل <hr>.",
+          code: "<h2>عناوين وتنسيقات</h2>\n<p>تمنح <strong>HTML</strong> النص وضوحاً و<br>تضيف <em>لمسة</em> منظمة.</p>\n<hr>",
+          preview: "<h2 style='margin:0 0 6px;font-size:1.1rem;color:#594789;'>عناوين وتنسيقات</h2><p style='margin:0 0 8px;'>تمنح <strong>HTML</strong> النص وضوحاً و<br>تضيف <em>لمسة</em> منظمة.</p><hr style='border:0;border-top:2px solid #4C9B9A;'>",
+          q: "تحقق سريع: أي وسم يُستخدم لإنشاء خط أفقي فاصل بين أجزاء المحتوى؟",
+          opts: ["<hr>", "<h1>", "<ul>"],
+          ans: 0,
+          why: "الوسم <hr> يرسم خطاً أفقياً فاصلاً واضحاً بين الأقسام."
+        },
+        {
+          id: "u3",
+          tag: "الوحدة 3",
+          title: "الروابط التشعبية والصور وخصائصها",
+          text: "يُنشئ الوسم <a> رابطاً تشعبياً عبر الخاصية href، بينما يُدرج الوسم <img> صورة عبر الخاصية src مع نص بديل عبر الخاصية alt.",
+          code: "<p><a href=\"#sec-lab\">اذهب إلى المختبر الحي</a></p>\n<img src=\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='54'%3E%3Crect width='170' height='54' rx='10' fill='%237663A8'/%3E%3Ctext x='85' y='33' font-size='14' fill='white' text-anchor='middle' font-family='Tahoma'%3E%D8%B5%D9%88%D8%B1%D8%A9 HTML%3C/text%3E%3C/svg%3E\" alt=\"صورة توضيحية\" />",
+          preview: "<p style='margin:0 0 8px;'><a href='#sec-lab' style='color:#5b21b6;font-weight:900;'>اذهب إلى المختبر الحي</a></p><strong style='display:inline-block;background:#7663A8;color:#fff;padding:8px 16px;border-radius:10px;'>صورة HTML (نص بديل: صورة توضيحية)</strong>",
+          q: "تحقق سريع: ما الخاصية التي تحدد النص البديل عند عدم ظهور الصورة في <img>؟",
+          opts: ["alt", "href", "<title>"],
+          ans: 0,
+          why: "الخاصية alt تقدم وصفاً نصياً بديلاً للصورة في حال تعذر عرضها."
+        },
+        {
+          id: "u4",
+          tag: "الوحدة 4",
+          title: "القوائم والجداول والوسوم الدلالية",
+          text: "تُبنى القوائم عبر <ul> (غير مرتبة) أو <ol> (مرتبة) وتضم عناصر <li>. كما تُنظّم الجداول عبر <table> و <tr> و <th> و <td>.",
+          code: "<ol>\n  <li>الخطوة الأولى</li>\n  <li>الخطوة الثانية</li>\n</ol>\n<table border=\"1\" cellpadding=\"6\">\n  <tr><th>الوسم</th><th>الوظيفة</th></tr>\n  <tr><td><p></td><td>فقرة</td></tr>\n</table>",
+          preview: "<ol style='margin:0 0 10px;padding-right:20px;font-weight:800;'><li>الخطوة الأولى</li><li>الخطوة الثانية</li></ol><table border='1' cellpadding='6' style='border-collapse:collapse;font-weight:800;'><tr><th style='background:#efecf7;'>الوسم</th><th style='background:#efecf7;'>الوظيفة</th></tr><tr><td>&lt;p&gt;</td><td>فقرة</td></tr></table>",
+          q: "تحقق سريع: أي وسم يُستخدم لتحديد عنصر واحد داخل قائمة <ul> أو <ol>؟",
+          opts: ["<li>", "<head>", "<hr>"],
+          ans: 0,
+          why: "الوسم <li> يمثل عنصر قائمة (List Item) داخل القائمة."
+        }
+      ];
+
+      const FLASHCARDS_ITEMS = [
+        { front: "<html> ... </html>", back: "الوسم الجذري الذي يحيط بكامل مستند HTML." },
+        { front: "<head> ... </head>", back: "قسم المعلومات الوصفية مثل عنوان الصفحة <title>." },
+        { front: "<body> ... </body>", back: "قسم المحتوى الظاهر للمستخدم داخل نافذة المتصفح." },
+        { front: "<h1> إلى <h6>", back: "وسوم العناوين؛ <h1> هو العنوان الرئيسي الأكبر." },
+        { front: "<p> و <br> و <hr>", back: "فقرة نصية، سطر جديد، وخط فاصل أفقي." },
+        { front: "<a href=\"...\">", back: "إنشاء رابط تشعبي يحدد وجهته عبر href." },
+        { front: "<img src=\"...\" alt=\"...\">", back: "إدراج صورة مع تحديد مصدرها src ونصها البديل alt." },
+        { front: "<ul> و <ol> و <li> و <table>", back: "قوائم غير مرتبة ومرتبة وعناصرها، وجداول منظمة بالصفوف والخلايا." }
+      ];
+
+      const ORDER_CORRECT_SEQUENCE = [
+        "<!DOCTYPE html>",
+        "<html>",
+        "<head><title>موقعي</title></head>",
+        "<body><h1>مرحباً</h1></body>",
+        "</html>"
+      ];
+
+      const MATCH_PAIRS_DATA = [
+        { id: "m1", tag: "<h1>", def: "عنوان رئيسي كبير في الصفحة" },
+        { id: "m2", tag: "<p>", def: "إنشاء فقرة نصية" },
+        { id: "m3", tag: "<a href=\"...\">", def: "إنشاء رابط تشعبي للانتقال" },
+        { id: "m4", tag: "<img src=\"...\" alt=\"...\">", def: "إدراج صورة مع نص بديل" },
+        { id: "m5", tag: "<ul> و <li>", def: "قائمة نقطية غير مرتبة وعناصرها" }
+      ];
+
+      const BUG_CHALLENGES_DATA = [
+        {
+          id: "bg1",
+          title: "مقطع برمجي 1",
+          code: "<p>أهلاً بكم في HTML</p1>",
+          opts: [
+            "خطأ في وسم الإغلاق؛ الصحيح هو </p> وليس </p1>",
+            "الكود صحيح تماماً ولا يحتاج تعديلاً",
+            "يجب استبدال <p> بالوسم <hr>"
+          ],
+          ans: 0,
+          fix: "يجب أن يطابق وسم الإغلاق </p> وسم الفتح <p>."
+        },
+        {
+          id: "bg2",
+          title: "مقطع برمجي 2",
+          code: "<img href=\"pic.png\" alt=\"صورة\" />",
+          opts: [
+            "الخاصية الصحيحة لمصدر الصورة هي src وليس href",
+            "يجب حذف الخاصية alt تماماً",
+            "الوسم <img> يُستخدم للقوائم فقط"
+          ],
+          ans: 0,
+          fix: "تستخدم الصورة الخاصية src لتحديد مسارها، بينما href للروابط التشعبية."
+        },
+        {
+          id: "bg3",
+          title: "مقطع برمجي 3",
+          code: "<ol>\n  <p>بند أول</p>\n  <p>بند ثانٍ</p>\n</ol>",
+          opts: [
+            "عناصر القائمة داخل <ol> يجب أن تكون <li> وليس <p>",
+            "يجب إزالة الوسم <ol> وجعله <title>",
+            "الخطأ هو وجود كلمات عربية"
+          ],
+          ans: 0,
+          fix: "تُستخدم الوسوم <li> لتعريف عناصر القائمة داخل <ol> أو <ul>."
+        }
+      ];
+
+      const LAB_TASK_CONFIG = {
+        title: "تحدي المختبر الاحتفالي: صمّم بطاقة تعريف بـ HTML",
+        desc: "اكتب كود HTML يضم: عنواناً رئيسياً عبر <h1>، وفقرة عبر <p>، وقائمة <ul> تحتوي على عنصرين على الأقل عبر <li>.",
+        starter: "<h1>بطاقتي</h1>\n<p>اكتب فقرتك هنا</p>\n<ul>\n  <li></li>\n</ul>",
+        solution: "<h1>مرحباً بعالم HTML</h1>\n<p>أبدع في بناء صفحات الويب بسهولة ووضوح.</p>\n<ul>\n  <li>إتقان الوسوم الأساسية</li>\n  <li>التطبيق العملي المباشر</li>\n</ul>",
+        hints: [
+          "الخطوة 1: اكتب عنواناً واضحاً داخل <h1>...</h1>.",
+          "الخطوة 2: اكتب فقرة داخل <p>...</p>.",
+          "الخطوة 3: ضع عنصرين على الأقل داخل <ul> باستخدام <li>...</li>."
+        ]
+      };
+
+      const POSTTEST_DATA = [
+        {
+          id: "pt1",
+          q: "أي تسلسل يمثل البنية السليمة لمستند HTML؟",
+          options: [
+            "<!DOCTYPE html> ثم <html> وبداخله <head> ثم <body> ثم </html>",
+            "<body> ثم <head> ثم <html> في النهاية",
+            "<title> خارج المستند ثم <hr>"
+          ],
+          correct: 0,
+          rationale: "يبدأ المستند بـ <!DOCTYPE html> ثم <html> ثم <head> ثم <body>."
+        },
+        {
+          id: "pt2",
+          q: "ما الخاصية التي تحدد النص البديل للصورة في الوسم <img>؟",
+          options: ["alt", "href", "src"],
+          correct: 0,
+          rationale: "الخاصية alt تحدد النص البديل للصورة."
+        },
+        {
+          id: "pt3",
+          q: "أي وسم يُستخدم لإنشاء رابط تشعبي؟",
+          options: ["<a>", "<br>", "<ul>"],
+          correct: 0,
+          rationale: "الوسم <a> ينشئ رابطاً تشعبياً مع الخاصية href."
+        },
+        {
+          id: "pt4",
+          q: "أي وسم يمنح النص أهمية قوية وخطاً عريضاً دلالياً؟",
+          options: ["<strong>", "<hr>", "<img>"],
+          correct: 0,
+          rationale: "الوسم <strong> يبرز النص بأهمية عالية."
+        },
+        {
+          id: "pt5",
+          q: "ما الوسم المناسب لقائمة مرتبة متسلسلة؟",
+          options: ["<ol>", "<table>", "<header>"],
+          correct: 0,
+          rationale: "الوسم <ol> ينشئ قائمة مرتبة وتُكتب عناصرها داخل <li>."
+        },
+        {
+          id: "pt6",
+          q: "أي وسم يرسم خطاً أفقياً فاصلاً؟",
+          options: ["<hr>", "<h1>", "<head>"],
+          correct: 0,
+          rationale: "الوسم <hr> يرسم خطاً أفقياً فاصلاً."
+        },
+        {
+          id: "pt7",
+          q: "ما الخطأ في الكود: <a src=\"https://site.test\">رابط</a>؟",
+          options: [
+            "الخاصية الصحيحة للرابط في <a> هي href وليست src",
+            "الوسم <a> لا يُغلق بـ </a>",
+            "لا يُسمح بالنص العربي داخل <a>"
+          ],
+          correct: 0,
+          rationale: "الخاصية الصحيحة للرابط التشعبي <a> هي href."
+        },
+        {
+          id: "pt8",
+          q: "أي وسم يمثل رأس الصفحة أو مقدمتها الدلالية؟",
+          options: ["<header>", "<br>", "<td>"],
+          correct: 0,
+          rationale: "الوسم <header> يمثل ترويسة أو مقدمة القسم أو الصفحة."
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+         5. أوراق الطباعة السريعة والتفاعلية (PDF) — بدون div أو span
+         ------------------------------------------------------------------- */
+      const WORKSHEETS_LIST = [
+        {
+          id: "ws-enrich",
+          kind: "ورقة عمل إثرائية سريعة",
+          title: "ورقة عمل إثرائية: اختر الوسم والخاصية بنقرة واحدة",
+          desc: "اختيارات سريعة بنقرة واحدة وتعبئة فورية في المعاينة والطباعة دون عناء الكتابة الطويلة.",
+          mode: "one-click-picks",
+          items: [
+            {
+              id: "qp1",
+              prompt: "1. الوسم الأنسب لعنوان رئيسي بارز في الصفحة:",
+              choices: ["<h1>", "<p>", "<hr>"],
+              answer: "<h1>"
+            },
+            {
+              id: "qp2",
+              prompt: "2. الخاصية التي تحدد مسار الصورة داخل <img>:",
+              choices: ["src", "href", "alt"],
+              answer: "src"
+            },
+            {
+              id: "qp3",
+              prompt: "3. الوسم الأنسب لقائمة نقطية غير مرتبة:",
+              choices: ["<ul>", "<ol>", "<title>"],
+              answer: "<ul>"
+            }
+          ]
+        },
+        {
+          id: "ws-pocket",
+          kind: "بطاقات مراجعة جيبية",
+          title: "بطاقات مراجعة جيبية: كشف فوري وتأشير سريع",
+          desc: "اكشف الوظيفة بنقرة واحدة وحدد البطاقات الجاهزة للطباعة أو القص.",
+          mode: "instant-reveal",
+          cards: [
+            { tag: "<html> و <head> و <body>", secret: "الهيكل الأساسي: جذر المستند، الترويسة الوصفية، والمحتوى المرئي." },
+            { tag: "<h1> إلى <h6>", secret: "العناوين الهرمية؛ <h1> الأكبر والأهم و <h6> الأصغر." },
+            { tag: "<p> و <br> و <hr>", secret: "فقرة نصية، انتقال إلى سطر جديد، وخط أفقي فاصل." },
+            { tag: "<a href=\"\"> و <img src=\"\" alt=\"\">", secret: "رابط تشعبي بوجهة href، وصورة بمسار src ونص بديل alt." }
+          ]
+        },
+        {
+          id: "ws-mindmap",
+          kind: "خريطة مفاهيم للوسوم",
+          title: "خريطة مفاهيم الوسوم: اختر الوسم المحوري لكل فرع",
+          desc: "خريطة مفاهيم تفاعلية تتيح اختيار الوسم الأبرز لكل فرع وتعبئة الخريطة تلقائياً للطباعة.",
+          mode: "concept-map",
+          branches: [
+            { id: "b1", branch: "بنية المستند الرئيسية", tags: "<!DOCTYPE html> ، <html> ، <head> ، <body>", options: ["<html>", "<body>", "<head>"] },
+            { id: "b2", branch: "النصوص والعناوين والفواصل", tags: "<h1>-<h6> ، <p> ، <strong> ، <em> ، <br> ، <hr>", options: ["<h1>", "<p>", "<hr>"] },
+            { id: "b3", branch: "الروابط التشعبية والصور", tags: "<a href=''> ، <img src='' alt=''>", options: ["<a>", "<img>"] },
+            { id: "b4", branch: "القوائم والجداول", tags: "<ul> ، <ol> ، <li> ، <table> ، <tr> ، <th> ، <td>", options: ["<ul>", "<ol>", "<table>"] }
+          ]
+        },
+        {
+          id: "ws-team",
+          kind: "نشاط جماعي في الصف",
+          title: "نشاط جماعي سريع: توزيع أدوار الفريق وقراراته",
+          desc: "اختر دورك في الفريق الصفي وحدد شعار الفريق الجاهز بنقرة واحدة للعرض والطباعة الفورية.",
+          mode: "team-pick",
+          roles: [
+            "قائد الهيكل (<html> و <head> و <title> و <body>)",
+            "منسق المحتوى (<h1> و <p> و <ul> و <ol> و <li>)",
+            "مدقق الروابط والصور (<a> و <img> و <br> و <hr>)"
+          ],
+          mottos: [
+            "فريق الأوسمة المتقنة",
+            "فرسان البنية السليمة",
+            "نجمات HTML السريعة"
+          ]
+        },
+        {
+          id: "ws-summary",
+          kind: "مذكرة تلخيص سريعة",
+          title: "مذكرة تلخيص سريعة: خلاصة القواعد والوسوم",
+          desc: "ملخص جاهز للطباعة مع أزرار تأشير سريعة لأكثر الوسوم التي أتقنتها اليوم.",
+          mode: "quick-summary",
+          rules: [
+            "معظم الوسوم تأتي في أزواج: وسم فتح ووسم إغلاق يسبقه /.",
+            "تُكتب الخصائص داخل وسم الفتح مثل href و src و alt.",
+            "ترتيب الوسوم وتداخلها السليم يمنح صفحة واضحة ومنظمة."
+          ],
+          focusTags: ["<html>", "<body>", "<h1>", "<p>", "<a>", "<img>", "<ul>", "<ol>"]
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+         6. حالة المنصة والحفظ المحلي (localStorage)
+         ------------------------------------------------------------------- */
+      const STORE_KEY = "html_celebration_grade10_v3";
+
+      function shuffleList(arr) {
+        const clone = arr.slice();
+        for (let i = clone.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = clone[i];
+          clone[i] = clone[j];
+          clone[j] = tmp;
+        }
+        return clone;
+      }
+
+      function createDefaultState() {
+        return {
+          studentName: "بطل HTML",
+          xp: 0,
+          streak: 0,
+          unlockedMedals: ["m1"],
+          preAnswers: {},
+          preDone: false,
+          preScore: null,
+          preAwarded: false,
+          unitAnswers: {},
+          masteredFlash: [],
+          flashIdx: 0,
+          orderLines: shuffleList(ORDER_CORRECT_SEQUENCE),
+          orderDone: false,
+          matchedPairIds: [],
+          bugAnswers: {},
+          labDone: false,
+          postAnswers: {},
+          postDone: false,
+          postScore: null,
+          postAwarded: false,
+          wsState: {}
+        };
+      }
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return createDefaultState();
+          return Object.assign(createDefaultState(), JSON.parse(raw));
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadSavedState();
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      /* -------------------------------------------------------------------
+         7. الاحتفال الفوري عند كل إجابة صحيحة أو إنجاز
+         ------------------------------------------------------------------- */
+      let praiseIdx = 0;
+
+      function triggerInstantCelebration(msg, isGrand, targetCardId) {
+        const bar = document.getElementById("celebrationBar");
+        const barText = document.getElementById("celebrationBarText");
+        if (bar && barText) {
+          const phrase = PRAISE_PHRASES[praiseIdx % PRAISE_PHRASES.length];
+          praiseIdx += 1;
+          renderNodesInto(barText, "يا " + state.studentName + " — " + msg + " (" + phrase + ")");
+          bar.classList.add("show");
+        }
+
+        if (targetCardId) {
+          const card = document.getElementById(targetCardId);
+          if (card) {
+            card.classList.remove("pulse-wave");
+            void card.offsetWidth;
+            card.classList.add("pulse-wave");
+          }
+        }
+
+        fireConfetti(isGrand ? 92 : 44);
+        playWinChime(state.streak, !!isGrand);
+      }
+
+      function bounceHud(badgeId) {
+        const el = document.getElementById(badgeId);
+        if (!el) return;
+        el.classList.remove("hud-bounce");
+        void el.offsetWidth;
+        el.classList.add("hud-bounce");
+      }
+
+      function currentMedal(xp) {
+        let best = BADGES_CATALOG[0];
+        for (let i = 0; i < BADGES_CATALOG.length; i++) {
+          if (xp >= BADGES_CATALOG[i].reqXp) best = BADGES_CATALOG[i];
+        }
+        return best;
+      }
+
+      function awardOutcome(points, isRight, textMsg, isGrand, targetCardId) {
+        if (isRight === true) {
+          state.streak += 1;
+          const bonus = state.streak >= 3 ? 5 : 0;
+          state.xp += points + bonus;
+          bounceHud("xpBadge");
+          bounceHud("streakBadge");
+          const fullText = bonus > 0
+            ? textMsg + " (+" + points + " XP و +" + bonus + " مكافأة سلسلة " + state.streak + "!)"
+            : textMsg + " (+" + points + " XP)";
+          triggerInstantCelebration(fullText, isGrand, targetCardId);
+        } else if (isRight === false) {
+          state.streak = 0;
+          if (points > 0) {
+            state.xp += points;
+            bounceHud("xpBadge");
+          }
+          playGentleTryChime();
+          const bar = document.getElementById("celebrationBar");
+          const barText = document.getElementById("celebrationBarText");
+          if (bar && barText) {
+            renderNodesInto(barText, "يا " + state.studentName + " — " + (textMsg || "محاولة طيبة! كل خطوة تقرّبك من النجاح."));
+            bar.classList.add("show");
+          }
+        } else if (points > 0) {
+          state.xp += points;
+          bounceHud("xpBadge");
+          triggerInstantCelebration(textMsg + " (+" + points + " XP)", isGrand, targetCardId);
+        }
+
+        unlockEligibleMedals();
+        persistState();
+        renderHudAndMedals();
+        renderCertificateSection();
+      }
+
+      function unlockEligibleMedals() {
+        BADGES_CATALOG.forEach(function (m) {
+          if (state.xp >= m.reqXp && state.unlockedMedals.indexOf(m.id) === -1) {
+            state.unlockedMedals.push(m.id);
+            bounceHud("rankBadge");
+            triggerInstantCelebration("مبروك! فتحت وساماً جديداً: " + m.name, true, "sec-welcome");
+          }
+        });
+      }
+
+      function renderHudAndMedals() {
+        document.getElementById("xpCount").textContent = String(state.xp);
+        document.getElementById("streakCount").textContent = String(state.streak);
+        document.getElementById("rankName").textContent = currentMedal(state.xp).name;
+
+        document.getElementById("medalsListWrap").innerHTML = BADGES_CATALOG.map(function (m) {
+          const isOpen = state.unlockedMedals.indexOf(m.id) !== -1 || state.xp >= m.reqXp;
+          return (
+            '<article class="medal-card ' + (isOpen ? "unlocked" : "") + '">' +
+              '<p style="font-size:1.5rem; margin:0 0 6px;">' + escapeHtml(m.icon) + '</p>' +
+              '<h4 style="margin:0 0 4px; font-weight:900; font-size:0.96rem;">' + escapeHtml(m.name) + '</h4>' +
+              '<p style="margin:0; font-size:0.82rem; color:var(--ink-muted); font-weight:700;">' +
+                escapeHtml(m.desc) + ' • ' + (isOpen ? "مفتوح ✓" : "عند " + m.reqXp + " XP") +
+              '</p>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      /* -------------------------------------------------------------------
+         8. الأهداف واسم الطالب/ـة
+         ------------------------------------------------------------------- */
+      function renderObjectives() {
+        const wrap = document.getElementById("objectivesListWrap");
+        wrap.innerHTML = "";
+        LEARNING_OBJECTIVES.forEach(function (obj, idx) {
+          const item = document.createElement("p");
+          item.className = "objective-row";
+          item.style.margin = "0";
+
+          const num = document.createElement("strong");
+          num.className = "objective-num";
+          num.textContent = String(idx + 1);
+
+          const body = document.createElement("strong");
+          body.style.flex = "1";
+          renderNodesInto(body, obj);
+
+          item.appendChild(num);
+          item.appendChild(body);
+          wrap.appendChild(item);
+        });
+      }
+
+      function updateLearnerName(rawName) {
+        const trimmed = String(rawName || "").trim();
+        state.studentName = trimmed.length > 0 ? trimmed : "بطل HTML";
+        persistState();
+        syncLearnerNameUI();
+        triggerInstantCelebration("تم حفظ اسمك وتحديثه في الشهادة وأوراق الطباعة!", false, "sec-welcome");
+      }
+
+      function syncLearnerNameUI() {
+        const name = state.studentName || "بطل HTML";
+        document.getElementById("headerStudentName").textContent = name;
+        document.getElementById("welcomeLearnerLabel").textContent = name;
+        const inp = document.getElementById("learnerNameField");
+        if (inp && document.activeElement !== inp) {
+          inp.value = name === "بطل HTML" ? "" : name;
+        }
+        renderCertificateSection();
+        if (openedWorksheetId && document.getElementById("worksheetModal").style.display !== "none") {
+          openWorksheetModal(openedWorksheetId, true);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         9. الاختبار القبلي والاختبار الختامي مع احتفال فوري عند الإجابة الصحيحة
+         ------------------------------------------------------------------- */
+      function renderQuizList(targetId, qList, ansMap, isSubmitted, prefix) {
+        const wrap = document.getElementById(targetId);
+        if (!wrap) return;
+
+        wrap.innerHTML = qList.map(function (qItem, idx) {
+          const selected = ansMap[qItem.id];
+          const isRightSelected = selected === qItem.correct;
+          const cardId = prefix + "_qcard_" + qItem.id;
+
+          const buttonsHtml = qItem.options.map(function (optLabel, optIdx) {
+            let cls = "option-choice-btn";
+            let mark = "";
+            if (isSubmitted) {
+              if (optIdx === qItem.correct) {
+                cls += " win-choice";
+                mark = "✓";
+              } else if (selected === optIdx) {
+                cls += " gentle-choice";
+                mark = "★";
+              }
+            } else if (selected === optIdx) {
+              cls += optIdx === qItem.correct ? " win-choice" : " picked";
+              mark = optIdx === qItem.correct ? "🎉" : "●";
+            }
+
+            return (
+              '<button type="button" class="' + cls + '" data-qid="' + escapeHtml(qItem.id) + '" data-oidx="' + optIdx + '" data-prefix="' + prefix + '">' +
+                '<strong class="option-label-body">' + toRichHtmlString(optLabel) + '</strong>' +
+                '<strong style="font-weight:900;">' + escapeHtml(mark) + '</strong>' +
+              '</button>'
+            );
+          }).join("");
+
+          let fbHtml = "";
+          if (selected !== undefined || isSubmitted) {
+            fbHtml =
+              '<p class="feedback-box ' + (isRightSelected ? "feedback-ok" : "feedback-warm") + '">' +
+                (isRightSelected ? "إجابة صحيحة ومبهجة! " : "محاولة مشجعة! ") +
+                '<strong>التعليل العلمي:</strong> ' + toRichHtmlString(qItem.rationale) +
+              '</p>';
+          }
+
+          return (
+            '<article class="surface-card" id="' + cardId + '">' +
+              '<p style="font-weight:900; font-size:1rem; margin:0 0 6px;">' +
+                '<strong style="color:var(--purple-dark);">سؤال ' + (idx + 1) + ': </strong>' +
+                toRichHtmlString(qItem.q) +
+              '</p>' +
+              '<div class="options-col">' + buttonsHtml + '</div>' +
+              fbHtml +
+            '</article>'
+          );
+        }).join("");
+
+        wrap.querySelectorAll(".option-choice-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const qid = btn.getAttribute("data-qid");
+            const oidx = Number(btn.getAttribute("data-oidx"));
+            const pfx = btn.getAttribute("data-prefix");
+
+            const list = pfx === "pre" ? PRETEST_DATA : POSTTEST_DATA;
+            const map = pfx === "pre" ? state.preAnswers : state.postAnswers;
+            const locked = pfx === "pre" ? state.preDone : state.postDone;
+            if (locked) return;
+
+            const targetQ = list.find(function (x) { return x.id === qid; });
+            if (!targetQ) return;
+
+            const prevChoice = map[qid];
+            map[qid] = oidx;
+            persistState();
+
+            if (pfx === "pre") {
+              renderQuizList("pretestWrap", PRETEST_DATA, state.preAnswers, false, "pre");
+            } else {
+              renderQuizList("posttestWrap", POSTTEST_DATA, state.postAnswers, false, "post");
+            }
+
+            if (oidx === targetQ.correct && prevChoice !== targetQ.correct) {
+              awardOutcome(10, true, "إجابة صحيحة في السؤال", false, pfx + "_qcard_" + qid);
+            } else if (oidx !== targetQ.correct) {
+              playGentleTryChime();
+            }
+          });
+        });
+      }
+
+      function finishPretest() {
+        let rightCount = 0;
+        PRETEST_DATA.forEach(function (q) {
+          if (state.preAnswers[q.id] === q.correct) rightCount += 1;
+        });
+        const total = PRETEST_DATA.length;
+        const pct = Math.round((rightCount / total) * 100);
+        state.preDone = true;
+        state.preScore = { right: rightCount, total: total, pct: pct };
+
+        const firstTime = !state.preAwarded;
+        state.preAwarded = true;
+        persistState();
+
+        renderQuizList("pretestWrap", PRETEST_DATA, state.preAnswers, true, "pre");
+        document.getElementById("pretestScoreChip").textContent = "النتيجة: " + rightCount + " / " + total + " (" + pct + "%)";
+        document.getElementById("pretestResultBox").innerHTML =
+          '<p class="feedback-box feedback-ok" style="margin-top:0;">' +
+            'ممتاز! نتيجتك القبلية <strong>' + rightCount + ' من ' + total + ' (' + pct + '%)</strong>. انطلق للوحدات المصغرة!' +
+          '</p>';
+
+        if (firstTime) {
+          awardOutcome(20, true, "إتمام الاختبار القبلي بنجاح", rightCount >= 4, "sec-pretest");
+        } else {
+          renderCertificateSection();
+        }
+      }
+
+      function finishPosttest() {
+        let rightCount = 0;
+        POSTTEST_DATA.forEach(function (q) {
+          if (state.postAnswers[q.id] === q.correct) rightCount += 1;
+        });
+        const total = POSTTEST_DATA.length;
+        const pct = Math.round((rightCount / total) * 100);
+        state.postDone = true;
+        state.postScore = { right: rightCount, total: total, pct: pct };
+
+        const firstTime = !state.postAwarded;
+        state.postAwarded = true;
+        persistState();
+
+        renderQuizList("posttestWrap", POSTTEST_DATA, state.postAnswers, true, "post");
+        document.getElementById("posttestScoreChip").textContent = "النتيجة: " + rightCount + " / " + total + " (" + pct + "%)";
+        renderComparisonCard();
+
+        if (firstTime) {
+          awardOutcome(35, true, "إتمام الاختبار الختامي الشامل", true, "sec-posttest");
+        } else {
+          renderCertificateSection();
+        }
+      }
+
+      function renderComparisonCard() {
+        const wrap = document.getElementById("posttestCompareWrap");
+        if (!wrap || !state.postScore) return;
+        const prePct = state.preScore ? state.preScore.pct : 0;
+        const preLabel = state.preScore ? (state.preScore.right + "/" + state.preScore.total + " (" + prePct + "%)") : "لم يُؤدَّ (0%)";
+        const postPct = state.postScore.pct;
+        const postLabel = state.postScore.right + "/" + state.postScore.total + " (" + postPct + "%)";
+        const delta = postPct - prePct;
+        const deltaText = delta >= 0 ? ("+" + delta + "% تقدم") : (delta + "%");
+
+        wrap.innerHTML =
+          '<article class="surface-card">' +
+            '<h3 style="margin:0 0 8px; font-size:1.15rem; font-weight:900;">مقارنة الأداء بين الاختبار القبلي والختامي</h3>' +
+            '<section class="compare-three-col">' +
+              '<article class="compare-stat-box"><p style="margin:0;font-weight:800;color:var(--ink-muted);">الاختبار القبلي</p><p class="compare-stat-num">' + escapeHtml(preLabel) + '</p></article>' +
+              '<article class="compare-stat-box"><p style="margin:0;font-weight:800;color:var(--ink-muted);">الاختبار الختامي</p><p class="compare-stat-num" style="color:var(--teal-dark);">' + escapeHtml(postLabel) + '</p></article>' +
+              '<article class="compare-stat-box"><p style="margin:0;font-weight:800;color:var(--ink-muted);">مقدار التقدم</p><p class="compare-stat-num" style="color:var(--ok);">' + escapeHtml(deltaText) + '</p></article>' +
+            '</section>' +
+          '</article>';
+      }
+
+      /* -------------------------------------------------------------------
+         10. الوحدات التعليمية المصغرة والبطاقات الذكية
+         ------------------------------------------------------------------- */
+      function renderMicroUnits() {
+        const wrap = document.getElementById("microUnitsWrap");
+        if (!wrap) return;
+
+        wrap.innerHTML = LESSON_UNITS.map(function (u) {
+          const picked = state.unitAnswers[u.id];
+          const answered = picked !== undefined;
+          const ok = picked === u.ans;
+
+          const optsHtml = u.opts.map(function (opt, idx) {
+            let cls = "option-choice-btn";
+            if (answered) {
+              if (idx === u.ans) cls += " win-choice";
+              else if (idx === picked) cls += " gentle-choice";
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-uid="' + escapeHtml(u.id) + '" data-uoidx="' + idx + '">' +
+                '<strong class="option-label-body">' + toRichHtmlString(opt) + '</strong>' +
+              '</button>'
+            );
+          }).join("");
+
+          let fb = "";
+          if (answered) {
+            fb =
+              '<p class="feedback-box ' + (ok ? "feedback-ok" : "feedback-warm") + '">' +
+                (ok ? "إجابة صحيحة ومبهجة! " : "محاولة طيبة، وتذكر: ") + toRichHtmlString(u.why) +
+              '</p>';
+          }
+
+          return (
+            '<article class="surface-card" id="unit_box_' + escapeHtml(u.id) + '">' +
+              '<strong class="stage-chip">' + escapeHtml(u.tag) + '</strong>' +
+              '<h3 style="margin:4px 0 8px; font-size:1.18rem; font-weight:900;">' + toRichHtmlString(u.title) + '</h3>' +
+              '<p style="margin:0 0 12px; font-weight:800;">' + toRichHtmlString(u.text) + '</p>' +
+              '<section class="grid-2">' +
+                '<article>' +
+                  '<strong class="tag-pill-label">مثال الكود البرمجي</strong>' +
+                  '<pre class="code-snippet-box">' + highlightCodeBlock(u.code) + '</pre>' +
+                '</article>' +
+                '<article>' +
+                  '<strong class="tag-pill-label">المخرجات البصرية الحية</strong>' +
+                  '<section class="preview-surface">' + u.preview + '</section>' +
+                '</article>' +
+              '</section>' +
+              '<section class="surface-soft" style="margin-top:14px;">' +
+                '<p style="font-weight:900; margin:0 0 6px;">' + toRichHtmlString(u.q) + '</p>' +
+                '<section class="options-col">' + optsHtml + '</section>' +
+                fb +
+              '</section>' +
+            '</article>'
+          );
+        }).join("");
+
+        wrap.querySelectorAll("[data-uid]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const uid = btn.getAttribute("data-uid");
+            const oidx = Number(btn.getAttribute("data-uoidx"));
+            const unit = LESSON_UNITS.find(function (x) { return x.id === uid; });
+            if (!unit) return;
+
+            const prev = state.unitAnswers[uid];
+            state.unitAnswers[uid] = oidx;
+            persistState();
+            renderMicroUnits();
+
+            if (oidx === unit.ans && prev !== unit.ans) {
+              awardOutcome(15, true, "إجابة صحيحة في تحقق الوحدة", false, "unit_box_" + uid);
+            } else if (oidx !== unit.ans && prev === undefined) {
+              awardOutcome(2, false, "محاولة جيدة في سؤال التحقق", false);
+            }
+          });
+        });
+      }
+
+      let cardFlipped = false;
+
+      function renderFlashcardDeck() {
+        const idx = state.flashIdx % FLASHCARDS_ITEMS.length;
+        const card = FLASHCARDS_ITEMS[idx];
+        const box = document.getElementById("flashcardBox");
+        const sideLabel = document.getElementById("flashSideLabel");
+        const frontEl = document.getElementById("flashFrontText");
+        const backEl = document.getElementById("flashBackText");
+
+        const mastered = state.masteredFlash.indexOf(idx) !== -1;
+        document.getElementById("flashMasteredVal").textContent = String(state.masteredFlash.length);
+        document.getElementById("flashTotalVal").textContent = String(FLASHCARDS_ITEMS.length);
+
+        frontEl.innerHTML = toRichHtmlString(card.front);
+        backEl.innerHTML = toRichHtmlString(card.back);
+
+        if (cardFlipped) {
+          box.classList.add("is-flipped");
+          sideLabel.textContent = "الوجه الخلفي • الشرح (بطاقة " + (idx + 1) + " من " + FLASHCARDS_ITEMS.length + ")";
+          frontEl.style.fontSize = "1.05rem";
+          backEl.style.display = "block";
+        } else {
+          box.classList.remove("is-flipped");
+          sideLabel.textContent = "الوجه الأمامي • الوسم (بطاقة " + (idx + 1) + " من " + FLASHCARDS_ITEMS.length + ")" + (mastered ? " • متقنة ✓" : "");
+          frontEl.style.fontSize = "1.35rem";
+          backEl.style.display = "none";
+        }
+      }
+
+      function bindFlashcardControls() {
+        const doFlip = function () {
+          cardFlipped = !cardFlipped;
+          renderFlashcardDeck();
+        };
+        const stage = document.getElementById("flashcardBox");
+        stage.addEventListener("click", doFlip);
+        stage.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            doFlip();
+          }
+        });
+        document.getElementById("flashFlipBtn").addEventListener("click", doFlip);
+
+        document.getElementById("flashNextBtn").addEventListener("click", function () {
+          state.flashIdx = (state.flashIdx + 1) % FLASHCARDS_ITEMS.length;
+          cardFlipped = false;
+          persistState();
+          renderFlashcardDeck();
+        });
+
+        document.getElementById("flashPrevBtn").addEventListener("click", function () {
+          state.flashIdx = (state.flashIdx - 1 + FLASHCARDS_ITEMS.length) % FLASHCARDS_ITEMS.length;
+          cardFlipped = false;
+          persistState();
+          renderFlashcardDeck();
+        });
+
+        document.getElementById("flashMasterBtn").addEventListener("click", function () {
+          const idx = state.flashIdx % FLASHCARDS_ITEMS.length;
+          if (state.masteredFlash.indexOf(idx) === -1) {
+            state.masteredFlash.push(idx);
+            persistState();
+            renderFlashcardDeck();
+            const allDone = state.masteredFlash.length === FLASHCARDS_ITEMS.length;
+            awardOutcome(
+              allDone ? 30 : 15,
+              true,
+              allDone ? "إتمام مراجعة جميع البطاقات الذكية!" : "إتقان بطاقة تعليمية جديدة",
+              allDone,
+              "flashcardBox"
+            );
+          } else {
+            triggerInstantCelebration("هذه البطاقة متقنة لديك بالفعل ✓", false, "flashcardBox");
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         11. الأنشطة التفاعلية الثلاثة مع احتفال فوري عند كل نجاح
+         ------------------------------------------------------------------- */
+      function bindOrderActivity() {
+        document.getElementById("orderIntroLabel").innerHTML =
+          toRichHtmlString("رتّب الأسطر من الأعلى إلى الأسفل لتكوين مستند HTML يبدأ بـ <!DOCTYPE html> وينتهي بـ </html>.");
+
+        renderOrderList();
+
+        document.getElementById("checkOrderBtn").addEventListener("click", function () {
+          const ok = state.orderLines.every(function (line, i) {
+            return line === ORDER_CORRECT_SEQUENCE[i];
+          });
+          const res = document.getElementById("orderResultBox");
+          if (ok) {
+            res.innerHTML = '<p class="feedback-box feedback-ok">تتويج رائع! رتّبت بنية HTML بدقة متناهية.</p>';
+            if (!state.orderDone) {
+              state.orderDone = true;
+              persistState();
+              awardOutcome(25, true, "إتمام نشاط ترتيب الأكواد بنجاح", true, "orderActivityBox");
+            } else {
+              triggerInstantCelebration("ترتيب صحيح وممتاز!", false, "orderActivityBox");
+            }
+          } else {
+            res.innerHTML = '<p class="feedback-box feedback-warm">قريب جداً! تأكد من بدء المستند بـ <!DOCTYPE html> وختامه بـ </html>.</p>';
+            awardOutcome(0, false, "راجع ترتيب الأسطر وجرب مجدداً", false);
+          }
+        });
+
+        document.getElementById("showOrderHintBtn").addEventListener("click", function () {
+          document.getElementById("orderResultBox").innerHTML =
+            '<p class="feedback-box feedback-info">' +
+              toRichHtmlString("تلميح: <!DOCTYPE html> ثم <html> ثم <head>...</head> ثم <body>...</body> ثم </html>.") +
+            '</p>';
+        });
+
+        document.getElementById("shuffleOrderBtn").addEventListener("click", function () {
+          state.orderLines = shuffleList(ORDER_CORRECT_SEQUENCE);
+          persistState();
+          renderOrderList();
+          document.getElementById("orderResultBox").innerHTML = "";
+        });
+      }
+
+      function renderOrderList() {
+        const wrap = document.getElementById("orderRowsWrap");
+        if (!wrap) return;
+
+        wrap.innerHTML = state.orderLines.map(function (line, idx) {
+          return (
+            '<article class="order-card-row">' +
+              '<strong style="font-weight:900; color:var(--purple-dark);">#' + (idx + 1) + '</strong>' +
+              '<pre class="order-line-code" style="margin:0;">' + escapeHtml(line) + '</pre>' +
+              '<section style="display:flex; gap:6px;">' +
+                '<button type="button" class="btn btn-outline btn-sm move-up-btn" data-idx="' + idx + '" aria-label="تحريك لأعلى">▲</button>' +
+                '<button type="button" class="btn btn-outline btn-sm move-dn-btn" data-idx="' + idx + '" aria-label="تحريك لأسفل">▼</button>' +
+              '</section>' +
+            '</article>'
+          );
+        }).join("");
+
+        wrap.querySelectorAll(".move-up-btn").forEach(function (b) {
+          b.addEventListener("click", function () {
+            const i = Number(b.getAttribute("data-idx"));
+            if (i > 0) {
+              const t = state.orderLines[i - 1];
+              state.orderLines[i - 1] = state.orderLines[i];
+              state.orderLines[i] = t;
+              persistState();
+              renderOrderList();
+            }
+          });
+        });
+
+        wrap.querySelectorAll(".move-dn-btn").forEach(function (b) {
+          b.addEventListener("click", function () {
+            const i = Number(b.getAttribute("data-idx"));
+            if (i < state.orderLines.length - 1) {
+              const t = state.orderLines[i + 1];
+              state.orderLines[i + 1] = state.orderLines[i];
+              state.orderLines[i] = t;
+              persistState();
+              renderOrderList();
+            }
+          });
+        });
+      }
+
+      let selectedMatchTagId = null;
+      let matchDefsOrder = [];
+
+      function bindMatchGame() {
+        matchDefsOrder = shuffleList(MATCH_PAIRS_DATA);
+        renderMatchGame();
+
+        document.getElementById("resetMatchGameBtn").addEventListener("click", function () {
+          state.matchedPairIds = [];
+          selectedMatchTagId = null;
+          matchDefsOrder = shuffleList(MATCH_PAIRS_DATA);
+          persistState();
+          renderMatchGame();
+          document.getElementById("matchResultBox").innerHTML = "";
+        });
+      }
+
+      function renderMatchGame() {
+        const tagsCol = document.getElementById("matchTagsColumn");
+        const defsCol = document.getElementById("matchDefsColumn");
+        if (!tagsCol || !defsCol) return;
+
+        tagsCol.innerHTML = MATCH_PAIRS_DATA.map(function (p) {
+          const done = state.matchedPairIds.indexOf(p.id) !== -1;
+          const sel = selectedMatchTagId === p.id;
+          let cls = "match-tile-btn";
+          if (done) cls += " paired";
+          else if (sel) cls += " selected";
+          return (
+            '<button type="button" class="' + cls + '" data-mtag="' + escapeHtml(p.id) + '">' +
+              '<strong>' + toRichHtmlString(p.tag) + (done ? " ✓" : "") + '</strong>' +
+            '</button>'
+          );
+        }).join("");
+
+        defsCol.innerHTML = matchDefsOrder.map(function (p) {
+          const done = state.matchedPairIds.indexOf(p.id) !== -1;
+          return (
+            '<button type="button" class="match-tile-btn ' + (done ? "paired" : "") + '" data-mdef="' + escapeHtml(p.id) + '">' +
+              '<strong>' + toRichHtmlString(p.def) + (done ? " ✓" : "") + '</strong>' +
+            '</button>'
+          );
+        }).join("");
+
+        tagsCol.querySelectorAll("[data-mtag]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-mtag");
+            if (state.matchedPairIds.indexOf(id) !== -1) return;
+            selectedMatchTagId = id;
+            renderMatchGame();
+          });
+        });
+
+        defsCol.querySelectorAll("[data-mdef]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const defId = btn.getAttribute("data-mdef");
+            if (state.matchedPairIds.indexOf(defId) !== -1) return;
+            if (!selectedMatchTagId) {
+              document.getElementById("matchResultBox").innerHTML =
+                '<p class="feedback-box feedback-info" style="margin-top:0;">اختر أولاً بطاقة من عمود الوسوم ثم طابقها هنا.</p>';
+              return;
+            }
+
+            if (selectedMatchTagId === defId) {
+              state.matchedPairIds.push(defId);
+              selectedMatchTagId = null;
+              persistState();
+              renderMatchGame();
+              const allMatched = state.matchedPairIds.length === MATCH_PAIRS_DATA.length;
+              document.getElementById("matchResultBox").innerHTML =
+                '<p class="feedback-box feedback-ok" style="margin-top:0;">' +
+                  (allMatched ? "احتفال كبير! أتممت جميع المطابقات (" + MATCH_PAIRS_DATA.length + "/" + MATCH_PAIRS_DATA.length + ")." : "مطابقة صحيحة! (" + state.matchedPairIds.length + "/" + MATCH_PAIRS_DATA.length + ")") +
+                '</p>';
+              awardOutcome(12, true, allMatched ? "إتمام لعبة المطابقة بالكامل!" : "مطابقة صحيحة في اللعبة", allMatched, "matchActivityBox");
+            } else {
+              selectedMatchTagId = null;
+              renderMatchGame();
+              document.getElementById("matchResultBox").innerHTML =
+                '<p class="feedback-box feedback-warm" style="margin-top:0;">محاولة لطيفة؛ جرّب مطابقة الوسم مع الوصف المناسب له.</p>';
+              awardOutcome(0, false, "حاول مطابقة جديدة", false);
+            }
+          });
+        });
+      }
+
+      function renderBugHuntSection() {
+        const wrap = document.getElementById("bugHuntCardsWrap");
+        if (!wrap) return;
+
+        wrap.innerHTML = BUG_CHALLENGES_DATA.map(function (bg) {
+          const picked = state.bugAnswers[bg.id];
+          const answered = picked !== undefined;
+          const ok = picked === bg.ans;
+
+          const optsHtml = bg.opts.map(function (opt, idx) {
+            let cls = "option-choice-btn";
+            if (answered) {
+              if (idx === bg.ans) cls += " win-choice";
+              else if (idx === picked) cls += " gentle-choice";
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-bgid="' + escapeHtml(bg.id) + '" data-bgo="' + idx + '">' +
+                '<strong class="option-label-body">' + toRichHtmlString(opt) + '</strong>' +
+              '</button>'
+            );
+          }).join("");
+
+          let fb = "";
+          if (answered) {
+            fb =
+              '<p class="feedback-box ' + (ok ? "feedback-ok" : "feedback-warm") + '">' +
+                (ok ? "اكتشاف رائع وموفق! " : "فكرة جيدة، ولاحظ: ") +
+                '<strong>التصحيح:</strong> ' + toRichHtmlString(bg.fix) +
+              '</p>';
+          }
+
+          return (
+            '<article class="surface-soft" id="bug_box_' + escapeHtml(bg.id) + '">' +
+              '<p style="font-weight:900; margin:0 0 6px;">' + escapeHtml(bg.title) + '</p>' +
+              '<pre class="code-snippet-box">' + highlightCodeBlock(bg.code) + '</pre>' +
+              '<section class="options-col">' + optsHtml + '</section>' +
+              fb +
+            '</article>'
+          );
+        }).join("");
+
+        wrap.querySelectorAll("[data-bgid]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const bgid = btn.getAttribute("data-bgid");
+            const oidx = Number(btn.getAttribute("data-bgo"));
+            const item = BUG_CHALLENGES_DATA.find(function (x) { return x.id === bgid; });
+            if (!item) return;
+
+            const prev = state.bugAnswers[bgid];
+            state.bugAnswers[bgid] = oidx;
+            persistState();
+            renderBugHuntSection();
+
+            if (oidx === item.ans && prev !== item.ans) {
+              awardOutcome(15, true, "اكتشاف الخطأ البرمجي بنجاح", false, "bug_box_" + bgid);
+            } else if (oidx !== item.ans && prev === undefined) {
+              awardOutcome(2, false, "تعرفت على فكرة التصحيح", false);
+            }
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         12. المختبر التفاعلي الحي (Live Code Editor)
+         ------------------------------------------------------------------- */
+      function bindLiveEditor() {
+        document.getElementById("labPromptCard").innerHTML =
+          '<h3 style="margin:0 0 6px; font-size:1.12rem; font-weight:900;">' + toRichHtmlString(LAB_TASK_CONFIG.title) + '</h3>' +
+          '<p style="margin:0; font-weight:800;">' + toRichHtmlString(LAB_TASK_CONFIG.desc) + '</p>';
+
+        document.getElementById("labHintsDrawer").innerHTML = LAB_TASK_CONFIG.hints.map(function (h) {
+          return '<p style="margin:0 0 4px;">' + toRichHtmlString(h) + '</p>';
+        }).join("");
+
+        const editor = document.getElementById("labEditorField");
+        editor.value = LAB_TASK_CONFIG.starter;
+        updateLabPreview(editor.value);
+
+        editor.addEventListener("input", function () {
+          updateLabPreview(editor.value);
+        });
+
+        document.getElementById("labStarterActionBtn").addEventListener("click", function () {
+          editor.value = LAB_TASK_CONFIG.starter;
+          updateLabPreview(editor.value);
+        });
+
+        document.getElementById("labQuickFinishBtn").addEventListener("click", function () {
+          editor.value = LAB_TASK_CONFIG.solution;
+          updateLabPreview(editor.value);
+          triggerInstantCelebration("تم إدراج الحل النموذجي؛ اضغط على فحص التحدي للاحتفال!", false, "sec-lab");
+        });
+
+        document.getElementById("labHintsToggleBtn").addEventListener("click", function () {
+          const drawer = document.getElementById("labHintsDrawer");
+          drawer.style.display = drawer.style.display === "none" ? "block" : "none";
+        });
+
+        document.getElementById("labCheckActionBtn").addEventListener("click", function () {
+          const code = editor.value || "";
+          const hasH1 = /<h1[^>]*>[\s\S]*?<\/h1>/i.test(code) && !/<h1>\s*بطاقتي\s*<\/h1>/i.test(code);
+          const hasP = /<p[^>]*>[\s\S]*?<\/p>/i.test(code) && !/<p>\s*اكتب فقرتك هنا\s*<\/p>/i.test(code);
+          const lis = code.match(/<li[^>]*>[^<]+<\/li>/gi) || [];
+          const hasUl = /<ul[^>]*>[\s\S]*?<\/ul>/i.test(code) && lis.length >= 2;
+
+          const missing = [];
+          if (!hasH1) missing.push("عنوان رئيسي مكتمل داخل <h1>...</h1>");
+          if (!hasP) missing.push("فقرة نصية مكتملة داخل <p>...</p>");
+          if (!hasUl) missing.push("قائمة <ul> تضم عنصرين على الأقل عبر <li>...</li>");
+
+          const out = document.getElementById("labVerifyBox");
+          if (missing.length === 0) {
+            out.innerHTML = '<p class="feedback-box feedback-ok">احتفال كبير! اجتزت تحدي المختبر الحي بنجاح باهر!</p>';
+            if (!state.labDone) {
+              state.labDone = true;
+              persistState();
+              awardOutcome(35, true, "اجتياز تحدي المختبر الحي بنجاح", true, "sec-lab");
+            } else {
+              triggerInstantCelebration("تحدي المختبر مكتمل وجميل جداً!", false, "sec-lab");
+            }
+          } else {
+            out.innerHTML =
+              '<p class="feedback-box feedback-info">' +
+                '<strong>خطوة بسيطة وتكتمل لوحتك:</strong> ' +
+                toRichHtmlString(missing.join(" — ")) +
+                '. (يمكنك استخدام زر «إكمال سريع / حل نموذجي» في أي وقت).' +
+              '</p>';
+          }
+        });
+      }
+
+      function updateLabPreview(htmlText) {
+        const frame = document.getElementById("labPreviewIframe");
+        if (!frame) return;
+        frame.srcdoc =
+          "<!DOCTYPE html><html lang='ar' dir='rtl'><head><meta charset='UTF-8'><style>body{font-family:Tahoma,sans-serif;padding:12px;margin:0;color:#1b182a;line-height:1.65;}</style></head><body>" +
+          htmlText +
+          "</body></html>";
+      }
+
+      /* -------------------------------------------------------------------
+         13. أوراق الطباعة السريعة والتفاعلية (PDF) وشاشة المعاينة والعودة
+         ------------------------------------------------------------------- */
+      let openedWorksheetId = null;
+
+      function renderWorksheetsHub() {
+        const wrap = document.getElementById("worksheetsGridWrap");
+        if (!wrap) return;
+
+        wrap.innerHTML = WORKSHEETS_LIST.map(function (ws) {
+          return (
+            '<article class="ws-idea-card">' +
+              '<section>' +
+                '<strong class="ws-type-pill">' + escapeHtml(ws.kind) + '</strong>' +
+                '<h3 style="margin:4px 0 8px; font-size:1.08rem; font-weight:900;">' + toRichHtmlString(ws.title) + '</h3>' +
+                '<p style="margin:0; color:var(--ink-muted); font-size:0.91rem; font-weight:700;">' + toRichHtmlString(ws.desc) + '</p>' +
+              '</section>' +
+              '<button type="button" class="btn btn-teal btn-sm launch-ws-btn" data-wsid="' + escapeHtml(ws.id) + '">' +
+                'فتح الورقة التفاعلية / PDF' +
+              '</button>' +
+            '</article>'
+          );
+        }).join("");
+
+        wrap.querySelectorAll(".launch-ws-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openWorksheetModal(btn.getAttribute("data-wsid"), false);
+          });
+        });
+      }
+
+      function openWorksheetModal(wsId, keepScroll) {
+        const ws = WORKSHEETS_LIST.find(function (x) { return x.id === wsId; });
+        if (!ws) return;
+        openedWorksheetId = ws.id;
+
+        if (!state.wsState[ws.id]) {
+          state.wsState[ws.id] = {
+            picks: {},
+            revealed: {},
+            checked: {},
+            rolePick: "",
+            mottoPick: "",
+            focusTags: [],
+            rewarded: false
+          };
+        }
+        const entry = state.wsState[ws.id];
+
+        document.getElementById("wsModalHeading").innerHTML = toRichHtmlString(ws.title);
+        const page = document.getElementById("wsPrintContainer");
+
+        let html =
+          '<header style="border-bottom:2px solid var(--border); padding-bottom:12px; margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">' +
+            '<section>' +
+              '<strong class="ws-type-pill">' + escapeHtml(ws.kind) + '</strong>' +
+              '<h2 style="margin:4px 0; font-size:1.32rem; font-weight:900;">' + toRichHtmlString(ws.title) + '</h2>' +
+            '</section>' +
+            '<section style="text-align:left; font-size:0.9rem; font-weight:800;">' +
+              '<p style="margin:0;">الطالب/ـة: <strong>' + escapeHtml(state.studentName) + '</strong></p>' +
+              '<p style="margin:0;">الصف: <strong>الأول الثانوي</strong> • HTML</p>' +
+            '</section>' +
+          '</header>';
+
+        if (ws.mode === "one-click-picks") {
+          html += ws.items.map(function (it) {
+            const chosen = entry.picks[it.id];
+            const btns = it.choices.map(function (ch) {
+              const cls = chosen === ch ? "picked-fast" : "";
+              return (
+                '<button type="button" class="fast-choice-btn ' + cls + '" data-qpid="' + escapeHtml(it.id) + '" data-qval="' + escapeHtml(ch) + '">' +
+                  toRichHtmlString(ch) +
+                '</button>'
+              );
+            }).join("");
+
+            const chosenNote = chosen
+              ? '<p class="selection-summary-note">اختيارك الظاهر للطباعة: ' + toRichHtmlString(chosen) + '</p>'
+              : "";
+
+            return (
+              '<article class="ws-task-box">' +
+                '<p style="font-weight:900; margin:0;">' + toRichHtmlString(it.prompt) + '</p>' +
+                '<section class="fast-choice-wrap">' + btns + '</section>' +
+                chosenNote +
+              '</article>'
+            );
+          }).join("");
+
+          html +=
+            '<section style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">' +
+              '<button type="button" class="btn btn-purple btn-sm" id="wsVerifyFastBtn">تحقق واحتفل باختياراتي (+15 XP)</button>' +
+              '<section id="wsFastFeedback" style="flex:1; min-width:220px;"></section>' +
+            '</section>';
+        } else if (ws.mode === "instant-reveal") {
+          html += '<section class="grid-2">' + ws.cards.map(function (c, i) {
+            const k = "rv" + i;
+            const rev = !!entry.revealed[k];
+            const chk = !!entry.checked[k];
+            return (
+              '<article class="ws-task-box">' +
+                '<p style="font-size:1.05rem; margin:0 0 8px;">' + toRichHtmlString(c.tag) + '</p>' +
+                '<section style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+                  '<button type="button" class="btn btn-outline btn-sm ws-reveal-btn" data-rkey="' + k + '">' +
+                    (rev ? "إخفاء الشرح" : "كشف الوظيفة فوري") +
+                  '</button>' +
+                  '<label style="display:inline-flex; align-items:center; gap:6px; font-weight:800; cursor:pointer; min-height:44px;">' +
+                    '<input type="checkbox" class="ws-check-box" data-tkey="' + k + '" ' + (chk ? "checked" : "") + ' />' +
+                    '<strong>جاهزة للقص</strong>' +
+                  '</label>' +
+                '</section>' +
+                (rev ? '<p class="selection-summary-note">' + toRichHtmlString(c.secret) + '</p>' : "") +
+              '</article>'
+            );
+          }).join("") + '</section>';
+        } else if (ws.mode === "concept-map") {
+          html += ws.branches.map(function (br) {
+            const sel = entry.picks[br.id];
+            const btns = br.options.map(function (op) {
+              const cls = sel === op ? "picked-fast" : "";
+              return (
+                '<button type="button" class="fast-choice-btn ' + cls + '" data-qpid="' + escapeHtml(br.id) + '" data-qval="' + escapeHtml(op) + '">' +
+                  toRichHtmlString(op) +
+                '</button>'
+              );
+            }).join("");
+
+            return (
+              '<article class="ws-task-box">' +
+                '<p style="font-weight:900; color:var(--purple-dark); margin:0 0 4px;">الفرع: ' + toRichHtmlString(br.branch) + '</p>' +
+                '<p style="font-weight:800; margin:0 0 6px;">الوسوم: ' + toRichHtmlString(br.tags) + '</p>' +
+                '<p style="font-size:0.88rem; font-weight:800; color:var(--ink-muted); margin:0;">اختر الوسم المحوري لهذا الفرع:</p>' +
+                '<section class="fast-choice-wrap">' + btns + '</section>' +
+                (sel ? '<p class="selection-summary-note">الوسم المحوري المحدد: ' + toRichHtmlString(sel) + '</p>' : "") +
+              '</article>'
+            );
+          }).join("");
+        } else if (ws.mode === "team-pick") {
+          html +=
+            '<article class="ws-task-box">' +
+              '<p style="font-weight:900; margin:0 0 8px;">اختر دورك السريع في الفريق:</p>' +
+              '<section class="fast-choice-wrap">' +
+                ws.roles.map(function (r) {
+                  const cls = entry.rolePick === r ? "picked-fast" : "";
+                  return '<button type="button" class="fast-choice-btn ' + cls + '" data-role="' + escapeHtml(r) + '">' + toRichHtmlString(r) + '</button>';
+                }).join("") +
+              '</section>' +
+            '</article>' +
+            '<article class="ws-task-box">' +
+              '<p style="font-weight:900; margin:0 0 8px;">اختر شعار الفريق الجاهز للطباعة:</p>' +
+              '<section class="fast-choice-wrap">' +
+                ws.mottos.map(function (m) {
+                  const cls = entry.mottoPick === m ? "picked-fast" : "";
+                  return '<button type="button" class="fast-choice-btn ' + cls + '" data-motto="' + escapeHtml(m) + '">' + escapeHtml(m) + '</button>';
+                }).join("") +
+              '</section>' +
+              (entry.rolePick || entry.mottoPick
+                ? '<p class="selection-summary-note">الدور: ' + toRichHtmlString(entry.rolePick || "لم يُختر") + ' • الشعار: ' + escapeHtml(entry.mottoPick || "لم يُختر") + '</p>'
+                : "") +
+            '</article>';
+        } else if (ws.mode === "quick-summary") {
+          html +=
+            '<article class="ws-task-box">' +
+              '<p style="font-weight:900; margin:0 0 8px;">القواعد الذهبية للدرس:</p>' +
+              ws.rules.map(function (rl) {
+                return '<p style="font-weight:800; margin:0 0 6px;">✓ ' + toRichHtmlString(rl) + '</p>';
+              }).join("") +
+            '</article>' +
+            '<article class="ws-task-box">' +
+              '<p style="font-weight:900; margin:0 0 8px;">حدّد الوسوم التي أتقنتها اليوم بنقرة واحدة:</p>' +
+              '<section class="fast-choice-wrap">' +
+                ws.focusTags.map(function (ft) {
+                  const active = entry.focusTags.indexOf(ft) !== -1;
+                  return '<button type="button" class="fast-choice-btn ' + (active ? "picked-fast" : "") + '" data-ftag="' + escapeHtml(ft) + '">' + toRichHtmlString(ft) + '</button>';
+                }).join("") +
+              '</section>' +
+              (entry.focusTags.length > 0
+                ? '<p class="selection-summary-note">الوسوم المؤشرة (' + entry.focusTags.length + '): ' + entry.focusTags.map(toRichHtmlString).join(" ، ") + '</p>'
+                : "") +
+            '</article>';
+        }
+
+        page.innerHTML = html;
+
+        page.querySelectorAll("[data-qpid]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const qpid = btn.getAttribute("data-qpid");
+            const qval = btn.getAttribute("data-qval");
+            entry.picks[qpid] = qval;
+            persistState();
+            openWorksheetModal(ws.id, true);
+          });
+        });
+
+        page.querySelectorAll(".ws-reveal-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const rk = btn.getAttribute("data-rkey");
+            entry.revealed[rk] = !entry.revealed[rk];
+            persistState();
+            openWorksheetModal(ws.id, true);
+          });
+        });
+
+        page.querySelectorAll(".ws-check-box").forEach(function (chk) {
+          chk.addEventListener("change", function () {
+            entry.checked[chk.getAttribute("data-tkey")] = chk.checked;
+            persistState();
+          });
+        });
+
+        page.querySelectorAll("[data-role]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            entry.rolePick = btn.getAttribute("data-role");
+            persistState();
+            openWorksheetModal(ws.id, true);
+          });
+        });
+
+        page.querySelectorAll("[data-motto]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            entry.mottoPick = btn.getAttribute("data-motto");
+            persistState();
+            openWorksheetModal(ws.id, true);
+          });
+        });
+
+        page.querySelectorAll("[data-ftag]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const ft = btn.getAttribute("data-ftag");
+            const pos = entry.focusTags.indexOf(ft);
+            if (pos === -1) entry.focusTags.push(ft);
+            else entry.focusTags.splice(pos, 1);
+            persistState();
+            openWorksheetModal(ws.id, true);
+          });
+        });
+
+        const verifyFastBtn = document.getElementById("wsVerifyFastBtn");
+        if (verifyFastBtn) {
+          verifyFastBtn.addEventListener("click", function () {
+            let hits = 0;
+            ws.items.forEach(function (it) {
+              if (entry.picks[it.id] === it.answer) hits += 1;
+            });
+            document.getElementById("wsFastFeedback").innerHTML =
+              '<p class="feedback-box feedback-ok" style="margin-top:0;">' +
+                'نتيجتك السريعة: <strong>' + hits + ' من ' + ws.items.length + '</strong> إجابات صحيحة.' +
+              '</p>';
+            if (hits === ws.items.length && !entry.rewarded) {
+              entry.rewarded = true;
+              persistState();
+              awardOutcome(15, true, "إتمام ورقة العمل الإثرائية السريعة بنجاح", false);
+            } else if (hits === ws.items.length) {
+              triggerInstantCelebration("اختياراتك في ورقة العمل صحيحة 100%!", false);
+            }
+          });
+        }
+
+        const modal = document.getElementById("worksheetModal");
+        modal.style.display = "block";
+        if (!keepScroll) modal.scrollTop = 0;
+      }
+
+      function closeWorksheetModal() {
+        openedWorksheetId = null;
+        document.body.classList.remove("printing-worksheet");
+        document.getElementById("worksheetModal").style.display = "none";
+      }
+
+      /* -------------------------------------------------------------------
+         14. شهادة الإنجاز الختامية (تأتي بعد الأوراق التفاعلية)
+         ------------------------------------------------------------------- */
+      function renderCertificateSection() {
+        const name = state.studentName || "بطل HTML";
+        document.getElementById("certStudentName").textContent = name;
+        document.getElementById("certBodyParagraph").innerHTML =
+          toRichHtmlString("قد أتمّ دراسة وتطبيق وحدات وأنشطة ومختبر وأوراق عمل درس (الأكواد الأساسية للغة HTML) للصف الأول الثانوي، وتفاعل بحماس وتفوق في بناء صفحات الويب وفهم الوسوم والخصائص.");
+
+        document.getElementById("certPreScore").textContent = state.preScore
+          ? (state.preScore.right + "/" + state.preScore.total + " (" + state.preScore.pct + "%)")
+          : "لم يُؤدَّ بعد";
+
+        document.getElementById("certPostScore").textContent = state.postScore
+          ? (state.postScore.right + "/" + state.postScore.total + " (" + state.postScore.pct + "%)")
+          : "لم يُؤدَّ بعد";
+
+        document.getElementById("certXpScore").textContent = state.xp + " XP";
+
+        const unlockedList = BADGES_CATALOG.filter(function (m) {
+          return state.unlockedMedals.indexOf(m.id) !== -1 || state.xp >= m.reqXp;
+        }).map(function (m) { return m.name; });
+
+        document.getElementById("certMedalsList").textContent = currentMedal(state.xp).name + " (" + unlockedList.join("، ") + ")";
+        document.getElementById("certIssueDate").textContent = new Date().toLocaleDateString("ar-SA", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         15. التنقل، الصوت، الطباعة، وإعادة الضبط
+         ------------------------------------------------------------------- */
+      function bindPlatformEvents() {
+        const navBtns = document.querySelectorAll(".nav-item-btn");
+        navBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            navBtns.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            const targetSec = document.getElementById(btn.getAttribute("data-sec"));
+            if (targetSec) targetSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        document.getElementById("closeCelebrationBarBtn").addEventListener("click", function () {
+          document.getElementById("celebrationBar").classList.remove("show");
+        });
+
+        document.getElementById("soundToggleBtn").addEventListener("click", function () {
+          isSoundMuted = !isSoundMuted;
+          const btn = document.getElementById("soundToggleBtn");
+          btn.setAttribute("aria-pressed", String(isSoundMuted));
+          document.getElementById("soundIcon").textContent = isSoundMuted ? "🔇" : "🔊";
+          document.getElementById("soundLabel").textContent = isSoundMuted ? "الصوت مكتوم" : "الصوت مفعّل";
+          if (!isSoundMuted) playWinChime(state.streak, false);
+        });
+
+        document.getElementById("saveLearnerNameBtn").addEventListener("click", function () {
+          updateLearnerName(document.getElementById("learnerNameField").value);
+        });
+
+        document.getElementById("learnerNameField").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            updateLearnerName(e.target.value);
+          }
+        });
+
+        document.getElementById("submitPretestBtn").addEventListener("click", finishPretest);
+        document.getElementById("submitPosttestBtn").addEventListener("click", finishPosttest);
+
+        document.getElementById("printCertBtn").addEventListener("click", function () {
+          document.body.classList.remove("printing-worksheet");
+          renderCertificateSection();
+          window.print();
+        });
+
+        document.getElementById("wsBackHomeBtn").addEventListener("click", closeWorksheetModal);
+        document.getElementById("wsCloseBtn").addEventListener("click", closeWorksheetModal);
+        document.getElementById("wsPrintActionBtn").addEventListener("click", function () {
+          document.body.classList.add("printing-worksheet");
+          window.print();
+          setTimeout(function () {
+            document.body.classList.remove("printing-worksheet");
+          }, 500);
+        });
+
+        const resetDialog = document.getElementById("resetConfirmDialog");
+        document.getElementById("resetOpenBtn").addEventListener("click", function () {
+          resetDialog.classList.add("open");
+        });
+        document.getElementById("cancelResetBtn").addEventListener("click", function () {
+          resetDialog.classList.remove("open");
+        });
+        document.getElementById("confirmResetBtn").addEventListener("click", function () {
+          try {
+            localStorage.removeItem(STORE_KEY);
+          } catch (e) {}
+          state = createDefaultState();
+          cardFlipped = false;
+          selectedMatchTagId = null;
+          resetDialog.classList.remove("open");
+          initPlatform();
+          triggerInstantCelebration("بدأنا احتفالاً جديداً بصفحة نظيفة!", false, "sec-welcome");
+        });
+      }
+
+      function initPlatform() {
+        renderObjectives();
+        syncLearnerNameUI();
+        renderHudAndMedals();
+
+        renderQuizList("pretestWrap", PRETEST_DATA, state.preAnswers, state.preDone, "pre");
+        if (state.preDone && state.preScore) {
+          document.getElementById("pretestScoreChip").textContent =
+            "النتيجة: " + state.preScore.right + " / " + state.preScore.total + " (" + state.preScore.pct + "%)";
+          document.getElementById("pretestResultBox").innerHTML =
+            '<p class="feedback-box feedback-ok" style="margin-top:0;">نتيجتك القبلية المحفوظة: <strong>' +
+            state.preScore.right + ' من ' + state.preScore.total + ' (' + state.preScore.pct + '%)</strong>.</p>';
+        } else {
+          document.getElementById("pretestScoreChip").textContent = "النتيجة: بانتظار انطلاقتك";
+          document.getElementById("pretestResultBox").innerHTML = "";
+        }
+
+        renderMicroUnits();
+        renderFlashcardDeck();
+        renderOrderList();
+        document.getElementById("orderResultBox").innerHTML = "";
+        matchDefsOrder = shuffleList(MATCH_PAIRS_DATA);
+        renderMatchGame();
+        document.getElementById("matchResultBox").innerHTML = "";
+        renderBugHuntSection();
+
+        document.getElementById("labEditorField").value = LAB_TASK_CONFIG.starter;
+        updateLabPreview(LAB_TASK_CONFIG.starter);
+        document.getElementById("labVerifyBox").innerHTML = "";
+
+        renderQuizList("posttestWrap", POSTTEST_DATA, state.postAnswers, state.postDone, "post");
+        if (state.postDone && state.postScore) {
+          document.getElementById("posttestScoreChip").textContent =
+            "النتيجة: " + state.postScore.right + " / " + state.postScore.total + " (" + state.postScore.pct + "%)";
+          renderComparisonCard();
+        } else {
+          document.getElementById("posttestScoreChip").textContent = "النتيجة: بانتظار تسليمك";
+          document.getElementById("posttestCompareWrap").innerHTML = "";
+        }
+
+        renderWorksheetsHub();
+        renderCertificateSection();
+      }
+
+      window.addEventListener("DOMContentLoaded", function () {
+        syncConfettiSize();
+        bindPlatformEvents();
+        bindFlashcardControls();
+        bindOrderActivity();
+        bindMatchGame();
+        bindLiveEditor();
+        initPlatform();
+      });
+    })();
+  </script>
+</body>
+</html>
